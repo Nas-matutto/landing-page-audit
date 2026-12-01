@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 import type { ReactNode } from "react"
 import { ArrowUpRight, ChevronRight, Clock } from "lucide-react"
 import { Header } from "@/components/header"
@@ -17,6 +18,8 @@ import {
   getCategory,
   getPost,
   getRelatedPosts,
+  isPostPublished,
+  isPostVisible,
   type Faq,
 } from "@/lib/blog"
 
@@ -29,6 +32,7 @@ import {
  */
 export function BlogPostShell({ slug, faqs = [], children }: { slug: string; faqs?: Faq[]; children: ReactNode }) {
   const post = getPost(slug)
+  if (!isPostVisible(post)) notFound()
   const author = getAuthor(post.author)
   const category = getCategory(post.category)
   const toc = collectHeadings(children)
@@ -44,6 +48,12 @@ export function BlogPostShell({ slug, faqs = [], children }: { slug: string; faq
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-center lg:gap-16">
             <article className="min-w-0 text-neutral-600 [&_h2[id]]:scroll-mt-32">
+              {!isPostPublished(post) && (
+                <p className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                  Draft: only visible in development. Edit app/blog/{slug}/page.tsx, fill in your own words, then set reviewed: true
+                  in lib/blog.ts.
+                </p>
+              )}
               <nav aria-label="Breadcrumb" className="mb-8">
                 <ol className="flex flex-wrap items-center gap-1.5 text-sm text-quiet">
                   <li><Link href="/blog" className="transition-colors hover:text-ink">Blog</Link></li>

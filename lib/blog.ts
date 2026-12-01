@@ -11,6 +11,10 @@ import { CLAUDE_SOCIAL_TUTORIAL_VIDEO, SOCIAL_AGENT_VIDEO } from "@/lib/links"
  * To add a post: add an entry to POSTS, then create app/blog/<slug>/page.tsx
  * that exports `metadata = buildPostMetadata(SLUG)` and wraps its body in
  * <BlogPostShell slug={SLUG}>. Follow docs/blog-writing-standard.md.
+ *
+ * DRAFTS: a post with `reviewed: false` only renders in `next dev`. In
+ * production it 404s and stays out of /blog, the hubs, the sitemap, RSS and
+ * llms.txt. Nas edits the copy by hand, then sets `reviewed: true`.
  */
 
 export const SITE_URL = "https://talktomedata.com"
@@ -124,6 +128,8 @@ export type BlogPost = {
   pillar?: boolean
   /** Pins this post as the featured guide on /blog. Set it on one post at most. */
   featured?: boolean
+  /** false = draft awaiting Nas's hand edit: dev only, noindex. Omitted means published. */
+  reviewed?: boolean
   /** The commercial page this guide supports — linked from the post. */
   agentPage?: { href: string; label: string }
   /** A YouTube walkthrough embedded in the post, emitted as VideoObject. */
@@ -141,6 +147,38 @@ export type BlogPost = {
 const COVER = { width: 1200, height: 630 }
 
 export const POSTS: BlogPost[] = [
+  {
+    slug: "how-to-install-and-use-social-media-mcp-server",
+    title: "How to Install and Use the MCP Server for Talk to me Data Social Media AI Agents",
+    seoTitle: "Social Media MCP Server for Claude: Install Guide (2026)",
+    description:
+      "Connect your social media data to Claude with the Talk to me Data MCP server: create a key, add a custom connector, set the Bearer header and start asking.",
+    excerpt:
+      "A click-by-click guide to connecting your Social Media AI Agent to Claude: open AI tools (MCP), create your private key, add a custom connector with your link and Bearer header, then ask Claude about your followers, posts and views.",
+    category: "social-media-automation",
+    author: "nas",
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
+    readMinutes: 10,
+    cover: {
+      src: "/blog/how-to-install-and-use-social-media-mcp-server/how-to-install-and-use-social-media-mcp-server-cover.png",
+      alt: "Connect your social media agent to Claude with MCP: the social media agent in a pink AI cap next to the checks Key created, Connector added and Claude reads your data, and a Bearer authorization header",
+      width: 2400,
+      height: 1260,
+    },
+    keywords: [
+      "social media MCP server",
+      "Talk to me Data MCP",
+      "connect Instagram to Claude",
+      "Claude custom connector",
+      "how to add MCP server to Claude",
+      "MCP server Bearer token",
+      "Claude social media analytics",
+      "social media AI agent Claude",
+    ],
+    agentPage: { href: "/agents/social-media", label: "The Social Media AI Agent: use your data in Claude" },
+    reviewed: false,
+  },
   {
     slug: "how-to-spy-on-competitors-instagram",
     title: "How to Spy on Your Competitors' Instagram Accounts: A 7-Step Guide",
@@ -749,9 +787,14 @@ export function getCategory(id: CategoryId): Category {
   return category
 }
 
-/** Newest first. */
+export const isPostPublished = (post: BlogPost) => post.reviewed !== false
+
+/** Drafts are visible in development only, so they can be previewed before review. */
+export const isPostVisible = (post: BlogPost) => isPostPublished(post) || process.env.NODE_ENV === "development"
+
+/** Newest first. Drafts are left out outside development. */
 export function getAllPostsSorted(): BlogPost[] {
-  return [...POSTS].sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+  return POSTS.filter(isPostVisible).sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 }
 
 export function getPostsByCategory(id: CategoryId): BlogPost[] {
@@ -800,6 +843,7 @@ export function buildPostMetadata(slug: string): Metadata {
     keywords: post.keywords,
     authors: [{ name: author.name, url: absoluteUrl(authorUrl(author.id)) }],
     alternates: { canonical: url },
+    ...(!isPostPublished(post) && { robots: { index: false, follow: false } }),
     openGraph: {
       type: "article",
       url,
