@@ -177,7 +177,7 @@ export const POSTS: BlogPost[] = [
       "social media AI agent Claude",
     ],
     agentPage: { href: "/agents/social-media", label: "The Social Media AI Agent: use your data in Claude" },
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "how-to-spy-on-competitors-instagram",
