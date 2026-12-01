@@ -19,7 +19,7 @@ const { h2, h3, p, ul, ol } = legal
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="28 November 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="1 December 2026">
       {/* Intro */}
       <section>
         <p className={p}>
@@ -153,7 +153,7 @@ export default function PrivacyPolicyPage() {
           The platforms give us these figures as totals and percentages; they don&rsquo;t identify individual followers. We show them only to you, and your AI agent uses them to suggest what and when to post and to draft comment replies (see section 6). When you disconnect, we delete the access tokens and everything we read with them straight away.
         </p>
         <p className={p}>
-          We <strong>do not</strong> use data from Meta, TikTok, LinkedIn, Pinterest or YouTube, including insights and comments, for advertising, we do not sell it, we do not share it with anyone other than the service providers who help us run the Service (section 9), and we do not use it to build profiles of people. See section 5 for Google and YouTube.
+          We <strong>do not</strong> use data from Meta, TikTok, LinkedIn, Pinterest or YouTube, including insights and comments, for advertising, we do not sell it, we do not share it beyond the service providers in section 9, except with AI tools and apps you choose to connect yourself (see <a href="#ai-tools-you-connect" className="text-foreground underline underline-offset-4">&ldquo;AI tools and apps you connect&rdquo;</a> in section 9), and we do not use it to build profiles of people. See section 5 for Google and YouTube.
         </p>
 
         <h3 className={h3}>3.4 Information collected automatically</h3>
@@ -220,7 +220,7 @@ export default function PrivacyPolicyPage() {
           <li>we do not use it to train general-purpose AI or machine-learning models.</li>
         </ul>
         <p className={p}>
-          We do not allow humans to read Google user data unless you ask us to (for example for support), it is needed for security or to comply with the law, or it is aggregated and anonymised for our internal operations. We do not use Google user data to develop, improve or train generalised AI or machine-learning models. To produce your analysis and suggested fixes, we send the relevant Search Console figures to our AI provider Anthropic, under terms that prevent it from training on them. If you connect YouTube Analytics, we send the relevant figures to Anthropic in the same way, so your agent can suggest what to post, under the same terms.
+          We do not allow humans to read Google user data unless you ask us to (for example for support), it is needed for security or to comply with the law, or it is aggregated and anonymised for our internal operations. We do not use Google user data to develop, improve or train generalised AI or machine-learning models. To produce your analysis and suggested fixes, we send the relevant Search Console figures to our AI provider Anthropic, under terms that prevent it from training on them. If you connect YouTube Analytics, we send the relevant figures to Anthropic in the same way, so your agent can suggest what to post, under the same terms. If you connect an AI tool or app with an access key (<a href="#ai-tools-you-connect" className="text-foreground underline underline-offset-4">section 9</a>), we send the YouTube figures we hold for you to that tool when it asks, at your request. Deleting the key stops this.
         </p>
         <p className={p}>
           When you disconnect Search Console (or remove the website), we revoke our access at Google and immediately delete the tokens and all Search Console data we pulled. You can also remove our access at any time at{" "}
@@ -325,6 +325,9 @@ export default function PrivacyPolicyPage() {
             ]}
           />
         </div>
+        <p id="ai-tools-you-connect" className={`${p} scroll-mt-32`}>
+          <strong>AI tools and apps you connect (MCP).</strong> On a paid plan, you can create an access key on the AI tools (MCP) page and use it to connect Talk to Me Data to an AI assistant or app you choose, such as Claude, ChatGPT or another social media tool. That tool can then read your Social Media Manager data: your accounts, posts and their results, follower history, audience insights (including YouTube Analytics figures if you connected a channel), hooks, competitors, content plan, brand guide, comments and tracked links. It cannot post, change or delete anything. We send this data only to that tool, and only when it asks using your key. You choose the tool and it is not one of our service providers, so its own terms and privacy policy cover what it does with the data. You can delete a key on the same page at any time, and the tool loses access straight away.
+        </p>
         <p className={p}>
           We also send data to <strong>Meta (Instagram, Facebook)</strong>, <strong>TikTok</strong>, <strong>LinkedIn</strong> and <strong>Pinterest</strong> when you tell us to publish a post or send a reply to a comment. Those platforms handle it under their own privacy policies as independent controllers.
         </p>
