@@ -19,7 +19,7 @@ const { h2, h3, p, ul, ol } = legal
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="1 December 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="14 December 2026">
       {/* Intro */}
       <section>
         <p className={p}>
@@ -87,10 +87,10 @@ export default function PrivacyPolicyPage() {
 
         <h3 className={h3}>3.3 Information from social media platforms</h3>
         <p className={p}>
-          <strong>Public profile data.</strong> When you add a social media account to the Social Media Manager (your own or a competitor&rsquo;s), we collect publicly available information about that account and its recent posts: handle, display name, bio, profile picture, follower and following counts, and each post&rsquo;s caption, thumbnail, publish date and public engagement figures (views, likes, comments, shares). We collect this through the YouTube Data API and through Apify, a data collection provider, for Instagram, TikTok and Facebook Pages. We never collect LinkedIn or Pinterest profiles, pins or posts this way.
+          <strong>Public profile data.</strong> When you add a social media account to the Social Media Manager (your own or a competitor&rsquo;s), we collect publicly available information about that account and its recent posts: handle, display name, bio, profile picture, follower and following counts, and each post&rsquo;s caption, thumbnail, publish date and public engagement figures (views, likes, comments, shares). We collect this through the YouTube Data API and through Apify, a data collection provider, for Instagram, TikTok and Facebook Pages. We never collect LinkedIn, Pinterest or Threads profiles, pins or posts this way.
         </p>
         <p className={p}>
-          <strong>Accounts you connect for posting (Instagram, Facebook, TikTok, LinkedIn, Pinterest).</strong> If you choose to connect an account so our agent can post for you, you sign in on that platform&rsquo;s own page and approve the permissions listed below. We never see your password.
+          <strong>Accounts you connect for posting (Instagram, Facebook, TikTok, LinkedIn, Pinterest, Threads).</strong> If you choose to connect an account so our agent can post for you, you sign in on that platform&rsquo;s own page and approve the permissions listed below. We never see your password.
         </p>
         <div className="mb-4">
           <Table
@@ -121,6 +121,11 @@ export default function PrivacyPolicyPage() {
                 <><code>user_accounts:read</code>, <code>boards:read</code>, <code>boards:write</code>, <code>pins:read</code>, <code>pins:write</code></>,
                 "Your Pinterest username, account type, business name, profile photo, bio, website, follower, following, pin and board counts, and monthly views; the list of your boards; and access and refresh tokens",
               ],
+              [
+                <><strong className="text-foreground">Threads</strong> (Meta Platforms, Inc.; Threads API)</>,
+                <><code>threads_basic</code>, <code>threads_content_publish</code>, <code>threads_manage_insights</code></>,
+                "Your Threads user ID, username, name, profile photo and bio; your own posts and their insights (views, likes, replies, reposts, quotes); your follower count; and an access token",
+              ],
             ]}
           />
         </div>
@@ -138,6 +143,9 @@ export default function PrivacyPolicyPage() {
           <strong>Pinterest.</strong> If you connect Pinterest, we use that access only to: list your boards so you can choose where each pin goes; create a new board, only when you ask us to; publish the pins you designed or uploaded, now or at the time you schedule, to the board you chose, with the title, description and link you see on the post screen; and show you your own account&rsquo;s numbers on the Pinterest Overview: impressions, saves, pin clicks, outbound clicks and engagements for the last 30 days, and your best-performing pins. We read those numbers from Pinterest each time you open the Overview and do not store them; we keep only your username, name, profile photo, bio and follower, following and pin counts, to show which account is connected. We never edit or delete your pins or boards, never read other people&rsquo;s pins or boards, and never collect Pinterest data by scraping. When you disconnect Pinterest, we delete the access tokens and those profile details straight away. You can also remove our access at any time in your Pinterest account settings.
         </p>
         <p className={p}>
+          <strong>Threads (Meta Platforms, Inc.).</strong> If you connect a Threads account, we access your Threads profile (username, name, photo, bio), your own posts and their insights (views, likes, replies, reposts, quotes) and your follower count, through Meta&rsquo;s official Threads API. We use this only to show your account&rsquo;s performance to you and your AI agent, to help write new posts in your voice, and to publish or schedule posts you create or approve. We never sell this data or use it to train AI models. Your Threads access token is encrypted. When you disconnect Threads, remove our app in your Threads settings, or ask Threads to delete your data, we delete your token and everything we read from Threads.
+        </p>
+        <p className={p}>
           <strong>YouTube posting.</strong> If you connect your YouTube channel on the Social Media Manager&rsquo;s Create tab (<code>youtube.upload</code> and <code>youtube.readonly</code>), we use that access only to upload the videos you choose to your channel, now or at the time you schedule, with the title, description, tags and settings you see on the post screen (whether it&rsquo;s made for kids, the altered-content and paid-promotion labels, visibility and category), and to check that YouTube has finished processing each one. We read your channel&rsquo;s ID and name to confirm you connected the right channel. We never post anything you haven&rsquo;t uploaded and approved, and we never edit or delete videos on your channel. When you disconnect YouTube, we revoke our access at Google and straight away delete the access tokens, everything we read with them, and your chats with the agent about that channel from the time you connected it (see <a href="#youtube-data-deletion" className="text-foreground underline underline-offset-4">Deleting your YouTube data</a>).
         </p>
         <p className={p}>
@@ -153,7 +161,7 @@ export default function PrivacyPolicyPage() {
           The platforms give us these figures as totals and percentages; they don&rsquo;t identify individual followers. We show them only to you, and your AI agent uses them to suggest what and when to post and to draft comment replies (see section 6). When you disconnect, we delete the access tokens and everything we read with them straight away.
         </p>
         <p className={p}>
-          We <strong>do not</strong> use data from Meta, TikTok, LinkedIn, Pinterest or YouTube, including insights and comments, for advertising, we do not sell it, we do not share it beyond the service providers in section 9, except with AI tools and apps you choose to connect yourself (see <a href="#ai-tools-you-connect" className="text-foreground underline underline-offset-4">&ldquo;AI tools and apps you connect&rdquo;</a> in section 9), and we do not use it to build profiles of people. See section 5 for Google and YouTube.
+          We <strong>do not</strong> use data from Meta (including Threads), TikTok, LinkedIn, Pinterest or YouTube, including insights and comments, for advertising, we do not sell it, we do not share it beyond the service providers in section 9, except with AI tools and apps you choose to connect yourself (see <a href="#ai-tools-you-connect" className="text-foreground underline underline-offset-4">&ldquo;AI tools and apps you connect&rdquo;</a> in section 9), and we do not use it to build profiles of people. See section 5 for Google and YouTube.
         </p>
 
         <h3 className={h3}>3.4 Information collected automatically</h3>
@@ -329,7 +337,7 @@ export default function PrivacyPolicyPage() {
           <strong>AI tools and apps you connect (MCP).</strong> On a paid plan, you can create an access key on the AI tools (MCP) page and use it to connect Talk to Me Data to an AI assistant or app you choose, such as Claude, ChatGPT or another social media tool. That tool can then read your Social Media Manager data: your accounts, posts and their results, follower history, audience insights (including YouTube Analytics figures if you connected a channel), hooks, competitors, content plan, brand guide, comments and tracked links. It cannot post, change or delete anything. We send this data only to that tool, and only when it asks using your key. You choose the tool and it is not one of our service providers, so its own terms and privacy policy cover what it does with the data. You can delete a key on the same page at any time, and the tool loses access straight away.
         </p>
         <p className={p}>
-          We also send data to <strong>Meta (Instagram, Facebook)</strong>, <strong>TikTok</strong>, <strong>LinkedIn</strong> and <strong>Pinterest</strong> when you tell us to publish a post or send a reply to a comment. Those platforms handle it under their own privacy policies as independent controllers.
+          We also send data to <strong>Meta (Instagram, Facebook, Threads)</strong>, <strong>TikTok</strong>, <strong>LinkedIn</strong> and <strong>Pinterest</strong> when you tell us to publish a post or send a reply to a comment. Those platforms handle it under their own privacy policies as independent controllers.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-2">We may also disclose data:</p>
         <ul className={ul}>
@@ -364,9 +372,10 @@ export default function PrivacyPolicyPage() {
               ["Agent chats and results", "While your account is open, unless you ask us to delete them sooner. Chats about a YouTube channel from the time you connected it are deleted when you disconnect YouTube (section 5)"],
               ["YouTube and Google data received through your Google sign-in", "Deleted immediately when you disconnect or remove the account in the app, and within 7 calendar days of a deletion request or account closure (section 5)"],
               ["Tokens for connected tools", "Until you disconnect the tool or close your account"],
-              ["Instagram, Facebook, TikTok, LinkedIn and Pinterest posting tokens", "Deleted immediately when you disconnect the account or remove it from your dashboard, or when you close your account"],
+              ["Instagram, Facebook, TikTok, LinkedIn, Pinterest and Threads posting tokens", "Deleted immediately when you disconnect the account or remove it from your dashboard, or when you close your account"],
               ["Your LinkedIn name and profile photo, and your Pinterest profile details and counts", "As for posting tokens"],
               ["Pinterest analytics and top pins", "Not stored: read from Pinterest each time you open the Pinterest Overview"],
+              ["Your Threads profile, posts, insights and follower count", "While the account is connected. Deleted with your Threads token when you disconnect Threads, remove our app in your Threads settings, ask Threads to delete your data, or close your account"],
               ["YouTube and TikTok insights tokens", "Deleted immediately when you disconnect the account, remove it from your dashboard, or close your account. YouTube access is also revoked at Google"],
               ["Audience insights (Instagram, YouTube, TikTok)", "Refreshed about once a day while the account is connected. Deleted immediately when you disconnect it, remove it from your dashboard, or close your account"],
               ["Comments on your Instagram posts, and replies you send", "As for audience insights"],
