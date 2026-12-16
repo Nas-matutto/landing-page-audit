@@ -12,8 +12,11 @@
  * agent. Starter has the social agent only. The other pre-built agents are
  * add-ons on the paid plans, at no extra cost, using the same actions. The
  * paid plans have no social limits of their own: they differ only in actions
- * and custom agents. Don't write "from $0" or "no card required": the free
- * plan may change.
+ * and custom agents, which come with Scale only. Don't write "from $0" or
+ * "no card required": the free plan may change.
+ *
+ * Resets (app-TTDM lib/billing-period.ts): a paid plan's actions reset each
+ * month on the day its subscription started; Starter keeps the calendar month.
  */
 
 import type { PrebuiltAgentId } from "@/lib/prebuilt-agents"
@@ -54,7 +57,7 @@ export const PLANS: Plan[] = [
     name: "Solo",
     price: 29,
     actions: 450,
-    customAgents: 1,
+    customAgents: 0,
     autopilot: true,
     addOns: true,
     role: "Your social media on autopilot",
@@ -65,7 +68,7 @@ export const PLANS: Plan[] = [
     name: "Grow",
     price: 49,
     actions: 900,
-    customAgents: 2,
+    customAgents: 0,
     autopilot: true,
     addOns: true,
     role: "Twice the posts, every month",
@@ -85,8 +88,11 @@ export const PLANS: Plan[] = [
   },
 ]
 
+/** The first plan with custom agents (Scale). */
+export const CUSTOM_AGENTS_PLAN = PLANS.find((p) => p.customAgents > 0)!
+
 export function customAgentsLabel(n: number): string {
-  if (n === 0) return "Custom agents from Solo"
+  if (n === 0) return `Custom agents on ${CUSTOM_AGENTS_PLAN.name}`
   if (n === 1) return "1 custom agent, built with you"
   return `Up to ${n} custom agents, built with you`
 }
@@ -105,16 +111,15 @@ export function planPoints(plan: Plan): { points: string[]; missing: string[] } 
       missing: ["No scheduling or autopilot posting", "No add-on agents", "No custom agents"],
     }
   }
-  return {
-    points: [
-      "Autopilot: a new post every 7, 4, 3 or 2 days",
-      `Schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}`,
-      "Weekly analysis, refreshed for you",
-      "Competitor tracking in your niche",
-      customAgentsLabel(plan.customAgents),
-    ],
-    missing: [],
-  }
+  const social = [
+    "Autopilot: a new post every 7, 4, 3 or 2 days",
+    `Schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}`,
+    "Weekly analysis, refreshed for you",
+    "Competitor tracking in your niche",
+  ]
+  return plan.customAgents > 0
+    ? { points: [...social, customAgentsLabel(plan.customAgents)], missing: [] }
+    : { points: social, missing: [customAgentsLabel(0)] }
 }
 
 /** "a, b and c" */
@@ -146,6 +151,8 @@ export const ACTION_CATALOG: Record<CostKey, { title: string; costs: ActionCost[
       { what: "A finished post, from idea to designed", cost: "~11", typical: 11 },
       { what: "Finding competitors in your niche", cost: "10–15", typical: 12 },
       { what: "Scheduling and posting it for you", cost: "0", typical: 0 },
+      // app-TTDM lib/social/x-text.ts: X_POST_ACTIONS, X_LINK_POST_ACTIONS.
+      { what: "Posting to X (20 with a link)", cost: "2", typical: 2 },
     ],
   },
   seo_manager: {
@@ -204,9 +211,22 @@ export const TYPICAL = {
   change: ACTION_CATALOG.website_manager.costs[0].typical,
 }
 
-/** "≈ 40 finished posts a month": what a plan's actions buy. */
+/**
+ * What one account's weekly refresh costs a month on a paid plan: a pull of
+ * its latest posts and its weekly analysis, about 4.3 times a month (~43).
+ */
+export const ACCOUNT_UPKEEP = Math.round(
+  (ACTION_CATALOG.social_manager.costs[0].typical + ACTION_CATALOG.social_manager.costs[1].typical) * (52 / 12),
+)
+
+/** Finished posts a plan makes after the weekly analysis of `accounts` accounts. */
+export function postsFor(actions: number, accounts = 1): number {
+  return howMany(Math.max(0, actions - accounts * ACCOUNT_UPKEEP), TYPICAL.post)
+}
+
+/** "≈ 35 finished posts a month": what a paid plan's actions buy, for one account. */
 export function postsLine(actions: number): string {
-  return `≈ ${howMany(actions, TYPICAL.post)} finished posts a month`
+  return `≈ ${postsFor(actions)} finished posts a month`
 }
 
 // ── Plan finder ─────────────────────────────────────────────────────────────
@@ -237,14 +257,22 @@ export const FINDER_WORK: FinderWork[] = [
 
 export interface FinderInput {
   work: Record<CostKey, number>
+  /** Social accounts on autopilot: each gets a weekly analysis (ACCOUNT_UPKEEP). */
+  accounts: number
   customAgents: number
   autopilot: boolean
 }
 
 export const FINDER_DEFAULTS: FinderInput = {
   work: { social_manager: 0, seo_manager: 0, website_manager: 0, sdr_agent: 0, social_listening: 0, custom: 0 },
+  accounts: 1,
   customAgents: 0,
   autopilot: false,
+}
+
+/** The weekly analyses' actions a month: only on autopilot, which runs them. */
+export function upkeepActions(input: FinderInput): number {
+  return input.autopilot ? input.accounts * ACCOUNT_UPKEEP : 0
 }
 
 export interface Recommendation {
@@ -255,7 +283,7 @@ export interface Recommendation {
 }
 
 export function monthlyActions(input: FinderInput): number {
-  return FINDER_WORK.reduce((sum, w) => sum + input.work[w.key] * w.each, 0)
+  return FINDER_WORK.reduce((sum, w) => sum + input.work[w.key] * w.each, 0) + upkeepActions(input)
 }
 
 /** Whether any of this work is for an add-on agent. */

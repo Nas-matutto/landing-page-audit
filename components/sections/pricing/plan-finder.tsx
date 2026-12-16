@@ -7,7 +7,7 @@ import { Reveal } from "@/components/sections/social-agent/parts"
 import { AgentFace } from "@/components/sections/prebuilt-agent-card"
 import { SIGNUP_URL } from "@/lib/links"
 import { PREBUILT_AGENTS } from "@/lib/prebuilt-agents"
-import { FINDER_DEFAULTS, FINDER_WORK, PLANS, recommend, usesAddOns, type CostKey, type FinderInput } from "@/lib/pricing"
+import { ACCOUNT_UPKEEP, CUSTOM_AGENTS_PLAN, FINDER_DEFAULTS, FINDER_WORK, PLANS, recommend, upkeepActions, usesAddOns, type CostKey, type FinderInput } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 // "Find your plan": how many posts you want each month, plus any add-on agent
@@ -28,6 +28,7 @@ export function PlanFinder() {
   const limit = rec.plan?.actions ?? null
   const pct = limit ? Math.min(100, (rec.used / limit) * 100) : 100
   const picked = FINDER_WORK.filter((w) => input.work[w.key] > 0)
+  const upkeep = upkeepActions(input)
 
   return (
     <section id="find-your-plan" className="scroll-mt-24 bg-white px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
@@ -63,6 +64,16 @@ export function PlanFinder() {
                   checked={input.autopilot}
                   onChange={(autopilot) => setInput((prev) => ({ ...prev, autopilot }))}
                 />
+                <Range
+                  label="Social accounts on autopilot"
+                  hint={`Each gets a weekly analysis, about ${ACCOUNT_UPKEEP} actions a month`}
+                  value={input.accounts}
+                  min={1}
+                  max={10}
+                  disabled={!input.autopilot}
+                  display={(v) => `${v} ${v === 1 ? "account" : "accounts"}`}
+                  onChange={(accounts) => setInput((prev) => ({ ...prev, accounts }))}
+                />
               </div>
 
               {/* Add-on and custom agents: there if you want them */}
@@ -70,7 +81,9 @@ export function PlanFinder() {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
                   <span>
                     <span className="block text-[15px] font-semibold text-ink">Using add-on agents too?</span>
-                    <span className="mt-0.5 block text-sm text-quiet">SEO, Website, SDR, Social Listening and custom agents, on paid plans</span>
+                    <span className="mt-0.5 block text-sm text-quiet">
+                      SEO, Website, SDR and Social Listening on paid plans, custom agents on {CUSTOM_AGENTS_PLAN.name}
+                    </span>
                   </span>
                   <ChevronDown className="h-5 w-5 shrink-0 text-ink transition-transform group-open:rotate-180" />
                 </summary>
@@ -148,7 +161,16 @@ export function PlanFinder() {
               </div>
 
               <ul className="mt-6 space-y-2.5 text-[15px]">
-                {picked.length === 0 ? (
+                {upkeep > 0 && (
+                  <li className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2">
+                      <AgentFace src={FACES.social_manager!} size={22} />
+                      Weekly analysis, {input.accounts} {input.accounts === 1 ? "account" : "accounts"}
+                    </span>
+                    <span className="tabular-nums text-white/50">~{upkeep.toLocaleString("en-US")}</span>
+                  </li>
+                )}
+                {picked.length === 0 && upkeep === 0 ? (
                   <li className="flex items-start gap-2 text-white/70">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-white" />
                     <span>Try your social agent on your own account</span>
@@ -212,7 +234,9 @@ export function PlanFinder() {
 function Range({
   face,
   label,
+  hint,
   value,
+  min = 0,
   max,
   step = 1,
   disabled,
@@ -221,7 +245,9 @@ function Range({
 }: {
   face?: string
   label: string
+  hint?: string
   value: number
+  min?: number
   max: number
   step?: number
   disabled?: boolean
@@ -237,9 +263,10 @@ function Range({
         </span>
         <span className="text-[15px] font-semibold tabular-nums text-ink">{display(value)}</span>
       </span>
+      {hint && <span className="mt-0.5 block text-sm text-quiet">{hint}</span>}
       <input
         type="range"
-        min={0}
+        min={min}
         max={max}
         step={step}
         value={value}

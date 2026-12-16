@@ -1,14 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, CalendarClock, Check, ChevronDown, Gift, Layers, Wand2, X } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Wand2, X } from "lucide-react"
 import { PrimaryCta, Reveal } from "@/components/sections/social-agent/parts"
 import { PlanFinder } from "@/components/sections/pricing/plan-finder"
 import { AgentFace } from "@/components/sections/prebuilt-agent-card"
 import { SOCIAL_PLATFORMS } from "@/components/ui/integration-marquee"
 import { SIGNUP_URL } from "@/lib/links"
 import { PREBUILT_AGENTS } from "@/lib/prebuilt-agents"
-import { ACTION_CATALOG, ADD_ON_AGENT_IDS, AUTO_POST_PLATFORMS, PLANS, TYPICAL, howMany, planPoints, postsLine, type CostKey } from "@/lib/pricing"
+import { ACCOUNT_UPKEEP, ACTION_CATALOG, ADD_ON_AGENT_IDS, AUTO_POST_PLATFORMS, CUSTOM_AGENTS_PLAN, PLANS, planPoints, postsFor, postsLine, type CostKey } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 // /pricing: sold around the social media agent (Nas, 2026-12-16). Starter is
@@ -21,16 +21,13 @@ const ADD_ONS = ADD_ON_AGENT_IDS.map((id) => PREBUILT_AGENTS.find((a) => a.id ==
 /** The platforms it posts to: scheduled and autopilot ones, plus LinkedIn ("Post now"). */
 const POSTS_TO = SOCIAL_PLATFORMS.filter((p) => [...AUTO_POST_PLATFORMS, "LinkedIn"].includes(p.label))
 
-const PROMISES = [
-  { Icon: Gift, title: "Free to start", body: "Try the agent on your own account with Starter before you pay for anything." },
-  { Icon: Layers, title: "Pay for posts, not channels", body: "You pay for the work your agent does, not for each channel you connect." },
-  { Icon: CalendarClock, title: "Autopilot from Solo", body: "Your agent builds a new post every 7, 4, 3 or 2 days and posts it on schedule." },
-]
-
 const ACTION_FACTS = [
   { title: "One pool of actions", body: "Your social agent and any add-on agents draw from the same monthly actions. No separate bills." },
-  { title: "Resets on the 1st", body: "Your actions top back up at the start of every month. Your dashboard shows what you've used." },
-  { title: "Running low? Nothing breaks", body: "If you use them all, your agent pauses until the 1st or until you upgrade. A post that's already being made always finishes." },
+  {
+    title: "Resets on your plan's monthly date",
+    body: "On a paid plan your actions top back up each month on the day you upgraded: upgrade on the 9th and they reset on the 9th. On Starter they reset on the 1st.",
+  },
+  { title: "Running low? Nothing breaks", body: "If you use them all, your agent pauses until your actions reset or until you upgrade. A post that's already being made always finishes." },
   { title: "No surprise charges", body: "You're never billed for extra actions. The price on the card is the price you pay." },
 ]
 
@@ -44,9 +41,13 @@ export function PricingContent() {
     <>
       {/* Hero */}
       <section className="bg-white px-6 pb-14 pt-36 text-center sm:pt-44 lg:px-8 lg:pt-40">
-        <Reveal className="mx-auto max-w-3xl">
+        <Reveal className="mx-auto max-w-5xl">
           <p className="eyebrow mb-5">Pricing</p>
-          <h1 className="display text-[clamp(2.75rem,7vw,4.75rem)]">Simple pricing for your AI social media agent</h1>
+          {/* Two lines on desktop: the break only shows from lg. */}
+          <h1 className="display text-[clamp(2.75rem,7vw,4.75rem)]">
+            Simple pricing for your <br className="hidden lg:block" />
+            <span className="mark-sweep">AI social media agent</span>
+          </h1>
           <p className="lede mx-auto mt-6 max-w-xl text-lg sm:text-xl">
             Your agent learns what works on your accounts, then creates, schedules and posts your content. Start free on
             Starter and switch on autopilot from Solo.
@@ -79,23 +80,6 @@ export function PricingContent() {
             </ul>
           </div>
         </Reveal>
-      </section>
-
-      {/* The three things that make the decision easy */}
-      <section className="bg-white px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
-          {PROMISES.map(({ Icon, title, body }) => (
-            <Reveal key={title} className="h-full">
-              <div className="h-full rounded-3xl border border-hairline bg-mist p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <p className="mt-4 text-base font-semibold text-ink">{title}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-quiet">{body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* Plans */}
@@ -165,6 +149,9 @@ export function PricingContent() {
           </div>
 
           <p className="mt-6 text-center text-sm text-quiet">
+            Post counts allow for a weekly analysis of one account. Chatting with your agent and asking for changes use a few
+            actions too.
+            <br />
             Prices in US dollars. No setup fees, no long-term contracts, cancel any time.
           </p>
 
@@ -221,8 +208,9 @@ export function PricingContent() {
               <p className="text-[15px] leading-relaxed sm:text-lg">
                 <span className="font-semibold">What a month looks like. </span>
                 <span className="text-white/70">
-                  On {solo.name}, {solo.actions.toLocaleString("en-US")} actions is about {howMany(solo.actions, TYPICAL.post)} finished posts, and
-                  posting them costs nothing extra. Using an add-on agent too? It draws on the same actions.
+                  On {solo.name}, {solo.actions.toLocaleString("en-US")} actions covers a weekly analysis of your account (about {ACCOUNT_UPKEEP}{" "}
+                  actions a month) and about {postsFor(solo.actions)} finished posts. Posting them is free, except on X. Using an add-on agent too?
+                  It draws on the same actions.
                 </span>
               </p>
             </div>
@@ -353,7 +341,8 @@ function AddOnAgents() {
         </div>
 
         <p className="mt-6 text-center text-sm text-quiet">
-          Need something else? Paid plans also include custom agents, built with you around your own workflow.
+          Need something else? {CUSTOM_AGENTS_PLAN.name} also includes up to {CUSTOM_AGENTS_PLAN.customAgents} custom agents, built with you
+          around your own workflow.
         </p>
       </div>
     </section>

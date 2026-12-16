@@ -76,7 +76,7 @@ const FAQS = [
   {
     question: "How much does it cost?",
     answer:
-      "A reporting agent is a custom agent, so it starts on the Solo plan at $29 a month, which includes running on its own schedule and sending reports without being asked. Grow, at $49 a month, doubles the actions. Every plan is on our pricing page at talktomedata.com/pricing.",
+      "A reporting agent is a custom agent, so it comes with the Scale plan at $99 a month. Scale includes up to 4 custom agents that run on their own schedule and send reports without being asked. Every plan is on our pricing page at talktomedata.com/pricing.",
   },
   {
     question: "How long does it take to go live?",

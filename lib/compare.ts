@@ -132,7 +132,7 @@ export const COMPARISONS: Comparison[] = [
       "Buffer charges per channel. Talk to me Data charges for the work the agent does, in actions, not per channel.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "Free: 3 channels, 10 scheduled posts per channel, 1 user" },
-      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Essentials: $5 per channel a month billed yearly ($60 a year per channel); monthly billing costs more" },
+      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 35 finished posts), autopilot and posting", them: "Essentials: $5 per channel a month billed yearly ($60 a year per channel); monthly billing costs more" },
       { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Team: $10 per channel a month billed yearly ($120 a year per channel), unlimited team members" },
       { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Team, with lower per-channel prices above 10 channels" },
       { label: "Free trial", us: "Starter is free forever", them: "14 days on paid plans" },
@@ -183,7 +183,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Which is cheaper, Buffer or Talk to me Data?",
         answer:
-          "Buffer is cheaper for scheduling alone: 3 channels on Essentials cost $15 a month on yearly billing. Talk to me Data's Solo plan is $29 a month, but that includes creating about 40 finished posts, not just publishing them.",
+          "Buffer is cheaper for scheduling alone: 3 channels on Essentials cost $15 a month on yearly billing. Talk to me Data's Solo plan is $29 a month, but that includes creating about 35 finished posts, not just publishing them.",
       },
       {
         question: "Can I use Buffer and Talk to me Data together?",
@@ -251,7 +251,7 @@ export const COMPARISONS: Comparison[] = [
       "Later charges by plan, with social sets (up to 8 profiles, one per platform), users and posts per profile capped on each. Talk to me Data charges for the work the agent does, in actions.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "None. 14-day free trial" },
-      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Starter: $18.75 a month billed yearly ($25 monthly). 1 social set, 1 user, 30 posts per profile a month" },
+      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 35 finished posts), autopilot and posting", them: "Starter: $18.75 a month billed yearly ($25 monthly). 1 social set, 1 user, 30 posts per profile a month" },
       { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Growth: $37.50 a month billed yearly ($50 monthly). 2 social sets, 2 users, 180 posts per profile" },
       { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Scale: $82.50 a month billed yearly ($110 monthly). 6 social sets, 4 users, unlimited posts" },
       { label: "Competitor tracking", us: "Every plan", them: "Scale only" },
@@ -306,7 +306,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Which is cheaper, Later or Talk to me Data?",
         answer:
-          "For scheduling alone, Later is cheaper: Starter is $18.75 a month on yearly billing. Talk to me Data's paid plans start at $29 a month, which includes creating about 40 finished posts and competitor tracking, and it has a free plan to start.",
+          "For scheduling alone, Later is cheaper: Starter is $18.75 a month on yearly billing. Talk to me Data's paid plans start at $29 a month, which includes creating about 35 finished posts and competitor tracking, and it has a free plan to start.",
       },
     ],
     sources: [{ label: "Later pricing (plans, limits and platforms)", url: "https://later.com/pricing" }],
@@ -368,7 +368,7 @@ export const COMPARISONS: Comparison[] = [
       "Hootsuite charges per user, so the price grows with your team. Talk to me Data charges for the work the agent does, in actions, with every agent included.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "None. 14-day free trial" },
-      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Standard: $99 per user a month billed yearly ($149 monthly). Up to 10 social accounts" },
+      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 35 finished posts), autopilot and posting", them: "Standard: $99 per user a month billed yearly ($149 monthly). Up to 10 social accounts" },
       { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Professional: $199 per user a month billed yearly ($299 monthly). Unlimited accounts" },
       { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Advanced: $399 per user a month billed yearly ($499 monthly)" },
       { label: "Larger teams", us: "AI Native: unlimited agents, priced around your workflows", them: "Enterprise: custom pricing" },

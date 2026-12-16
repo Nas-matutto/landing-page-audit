@@ -4,13 +4,12 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { FAQSection } from "@/components/sections/faq-section"
 import { PricingContent, PricingFinalCta } from "@/components/sections/pricing/pricing-content"
-import { ACTION_CATALOG, AUTO_POST_PLATFORMS, PLANS, TYPICAL, howMany, listOf } from "@/lib/pricing"
+import { ACCOUNT_UPKEEP, ACTION_CATALOG, AUTO_POST_PLATFORMS, CUSTOM_AGENTS_PLAN, PLANS, TYPICAL, listOf, postsFor } from "@/lib/pricing"
 
 const BASE_URL = "https://talktomedata.com"
 const PAGE_URL = `${BASE_URL}/pricing`
 
 const [STARTER, SOLO, GROW, SCALE] = PLANS
-const posts = (actions: number) => howMany(actions, TYPICAL.post)
 const SOCIAL_COSTS = ACTION_CATALOG.social_manager.costs
 
 const TITLE = "AI Social Media Agent Pricing | Talk to me Data"
@@ -46,7 +45,7 @@ const FAQS = [
   },
   {
     question: "How many posts do I get each month?",
-    answer: `A finished post, from idea to designed, is about ${TYPICAL.post} actions. ${SOLO.name}'s ${SOLO.actions} actions make about ${posts(SOLO.actions)} posts a month, ${GROW.name}'s ${GROW.actions} about ${posts(GROW.actions)} and ${SCALE.name}'s ${SCALE.actions.toLocaleString("en-US")} about ${posts(SCALE.actions)}. Posting them costs no extra actions. The plan finder above adds it up for you.`,
+    answer: `A finished post, from idea to designed, is about ${TYPICAL.post} actions, and the weekly analysis of an account uses about ${ACCOUNT_UPKEEP} a month. So with one account, ${SOLO.name}'s ${SOLO.actions} actions make about ${postsFor(SOLO.actions)} posts a month, ${GROW.name}'s ${GROW.actions} about ${postsFor(GROW.actions)} and ${SCALE.name}'s ${SCALE.actions.toLocaleString("en-US")} about ${postsFor(SCALE.actions)}. Each extra account adds its own weekly analysis, and chatting with your agent or asking for changes uses a few actions too, about 2 a question. The plan finder above adds it up for you.`,
   },
   {
     question: "Which platforms can it post to?",
@@ -58,16 +57,16 @@ const FAQS = [
   },
   {
     question: "What is an action?",
-    answer: `An action is one task your agent does for you. Pulling your latest posts takes ${SOCIAL_COSTS[0].cost.replace("–", " to ")}, your weekly analysis about ${SOCIAL_COSTS[1].typical}, a finished post about ${TYPICAL.post}, and finding competitors in your niche ${SOCIAL_COSTS[3].cost.replace("–", " to ")}. Scheduling and posting are free.`,
+    answer: `An action is one task your agent does for you. Pulling your latest posts takes ${SOCIAL_COSTS[0].cost.replace("–", " to ")}, your weekly analysis about ${SOCIAL_COSTS[1].typical}, a finished post about ${TYPICAL.post}, and finding competitors in your niche ${SOCIAL_COSTS[3].cost.replace("–", " to ")}. Scheduling and posting are free, except on X, where each post is ${SOCIAL_COSTS[5].cost} actions, or 20 with a link.`,
   },
   {
     question: "Can I use other AI agents too?",
-    answer: `Yes, on any paid plan. From ${SOLO.name} you can add the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent at no extra cost. They use the same monthly actions as your social agent. Paid plans also include custom agents built with you: ${SOLO.customAgents} on ${SOLO.name}, up to ${GROW.customAgents} on ${GROW.name} and up to ${SCALE.customAgents} on ${SCALE.name}.`,
+    answer: `Yes, on any paid plan. From ${SOLO.name} you can add the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent at no extra cost. They use the same monthly actions as your social agent. ${CUSTOM_AGENTS_PLAN.name} also includes up to ${CUSTOM_AGENTS_PLAN.customAgents} custom agents, built with you around your own workflow.`,
   },
   {
     question: "What happens if I run out of actions?",
     answer:
-      "Your agent pauses until your actions reset on the 1st of the month, or until you upgrade. You're never charged extra, and a post that's already being made always finishes.",
+      "Your agent pauses until your actions reset or until you upgrade. On a paid plan they reset each month on the day you upgraded; on Starter, on the 1st. You're never charged extra, and a post that's already being made always finishes.",
   },
   {
     question: "Can I change or cancel my plan?",

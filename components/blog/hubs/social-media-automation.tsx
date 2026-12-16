@@ -165,7 +165,7 @@ const TOOLS: Tool[] = [
     type: "AI social media agent",
     bestFor: "Small businesses that want the posts made for them, not just scheduled",
     free: "Yes, 50 actions a month",
-    price: "$29 a month (about 40 finished posts, autopilot and posting)",
+    price: "$29 a month (about 35 finished posts, autopilot and posting)",
     posts: "Instagram, TikTok, Facebook and X; LinkedIn on Post now; Pinterest coming soon",
     strengths: ["Creates posts from what already works on your account", "Designs carousels and images in your brand kit", "Autopilot: a new post every 7, 4, 3 or 2 days", "Competitor tracking on every plan"],
     limits: ["Doesn't post to Threads, YouTube or Bluesky (it emails you the finished post)", "Costs more than a basic scheduler"],
