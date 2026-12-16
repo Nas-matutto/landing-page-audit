@@ -50,7 +50,7 @@ const FEATURES: Feature[] = [
     title: "Puts it live in minutes, on your own hosting",
     body: "Sites built with Claude Code, Codex, Lovable or Bolt live on GitHub, so the change goes there and your host publishes it as it always does. On WordPress, it's live the moment it's saved.",
     bullets: [
-      "Connects through GitHub or WordPress, free on every plan",
+      "Connects through GitHub or WordPress, at no extra cost",
       "Your site stays on your hosting and your domain",
       "Most changes are live in 1 to 3 minutes",
       "Tells you plainly if your host couldn't publish a change",

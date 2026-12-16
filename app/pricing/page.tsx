@@ -4,19 +4,22 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { FAQSection } from "@/components/sections/faq-section"
 import { PricingContent, PricingFinalCta } from "@/components/sections/pricing/pricing-content"
-import { PLANS } from "@/lib/pricing"
+import { ACTION_CATALOG, AUTO_POST_PLATFORMS, PLANS, TYPICAL, howMany, listOf } from "@/lib/pricing"
 
 const BASE_URL = "https://talktomedata.com"
 const PAGE_URL = `${BASE_URL}/pricing`
 
-const TITLE = "AI Agent Pricing, From $0 a Month | Talk to me Data"
-const DESCRIPTION =
-  "Every plan includes all five pre-built AI agents: Social Media, SEO & GEO, Website, SDR and Social Listening. Pay for actions, not agents. Start free with 50 actions a month, then Solo ($29), Grow ($49) or Scale ($99)."
+const [STARTER, SOLO, GROW, SCALE] = PLANS
+const posts = (actions: number) => howMany(actions, TYPICAL.post)
+const SOCIAL_COSTS = ACTION_CATALOG.social_manager.costs
+
+const TITLE = "AI Social Media Agent Pricing | Talk to me Data"
+const DESCRIPTION = `Pricing for the Talk to me Data AI social media agent, which creates, schedules and posts your content. Start free on Starter, then Solo ($${SOLO.price}), Grow ($${GROW.price}) or Scale ($${SCALE.price}) with autopilot and add-on agents at no extra cost.`
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ["ai agent pricing", "ai social media manager pricing", "ai seo agent pricing", "ai website manager pricing", "ai sdr agent pricing", "social listening tool pricing", "custom ai agent cost", "ai agents for small business"],
+  keywords: ["ai social media agent pricing", "ai social media manager pricing", "ai social media automation pricing", "instagram automation pricing", "social media autopilot pricing", "ai agent pricing"],
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: [OG_IMAGE],
@@ -39,38 +42,32 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     question: "Is there a free plan?",
-    answer:
-      "Yes. Starter is free forever: every pre-built agent and 50 actions a month, with no card required. Your agents work when you ask them, so you can see real results on your own accounts before you pay for anything.",
+    answer: `Yes. Starter is free. It includes your social media agent with ${STARTER.actions} actions a month, enough to analyse your account, research your competitors and build posts when you ask. Scheduling, autopilot posting and the add-on agents start on ${SOLO.name}.`,
   },
   {
-    question: "Do I need a separate plan for each agent?",
-    answer:
-      "No. Every plan includes all five pre-built agents: the Social Media Manager, SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening. They all share one monthly pool of actions, so you can put one agent to work hard or spread the work across all of them.",
+    question: "How many posts do I get each month?",
+    answer: `A finished post, from idea to designed, is about ${TYPICAL.post} actions. ${SOLO.name}'s ${SOLO.actions} actions make about ${posts(SOLO.actions)} posts a month, ${GROW.name}'s ${GROW.actions} about ${posts(GROW.actions)} and ${SCALE.name}'s ${SCALE.actions.toLocaleString("en-US")} about ${posts(SCALE.actions)}. Posting them costs no extra actions. The plan finder above adds it up for you.`,
+  },
+  {
+    question: "Which platforms can it post to?",
+    answer: `It schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}, on autopilot if you like. LinkedIn posts go out when you press Post now, and Pinterest is coming soon. It analyses Instagram, TikTok, YouTube and Facebook Pages to learn what works for you.`,
+  },
+  {
+    question: "When does autopilot start?",
+    answer: `On ${SOLO.name}. Switch it on and your agent builds a new post every 7, 4, 3 or 2 days and posts it on schedule. Most people review every post at first, then turn on autopilot once they trust it. On Starter your agent builds posts when you ask, and you post them yourself.`,
   },
   {
     question: "What is an action?",
-    answer:
-      "An action is one task your agent does for you, like pulling your latest posts, finding a lead or making a change to your site. Small tasks take one action, bigger ones take a few: a finished social post is about 11, a lead found and written to about 4, and a website change 5 to 15. Some things are always free, like reading your Google Search Console, posting to Instagram or undoing a change.",
+    answer: `An action is one task your agent does for you. Pulling your latest posts takes ${SOCIAL_COSTS[0].cost.replace("–", " to ")}, your weekly analysis about ${SOCIAL_COSTS[1].typical}, a finished post about ${TYPICAL.post}, and finding competitors in your niche ${SOCIAL_COSTS[3].cost.replace("–", " to ")}. Scheduling and posting are free.`,
   },
   {
-    question: "How much work does a plan get me?",
-    answer:
-      "On Solo, 450 actions is about 40 finished posts, 110 leads written to or 60 website changes, or any mix of them across your agents. Grow doubles that and Scale doubles it again. The plan finder above adds it up for you.",
-  },
-  {
-    question: "What do paid plans add?",
-    answer:
-      "Autopilot. On Starter your agents work when you ask them. From Solo they also work on their own: weekly refreshes, scheduled runs and daily leads, plus posting to Instagram and sending emails from your own mailbox. Paid plans also include custom agents.",
+    question: "Can I use other AI agents too?",
+    answer: `Yes, on any paid plan. From ${SOLO.name} you can add the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent at no extra cost. They use the same monthly actions as your social agent. Paid plans also include custom agents built with you: ${SOLO.customAgents} on ${SOLO.name}, up to ${GROW.customAgents} on ${GROW.name} and up to ${SCALE.customAgents} on ${SCALE.name}.`,
   },
   {
     question: "What happens if I run out of actions?",
     answer:
-      "Your agents pause until your actions reset on the 1st of the month, or until you upgrade. You're never charged extra, and a job that has already started always finishes.",
-  },
-  {
-    question: "What is a custom agent?",
-    answer:
-      "An agent we build with you around your own workflow, like chasing overdue invoices or logging sales calls in your CRM. Solo includes 1, Grow up to 2 and Scale up to 4. Pre-built agents never count towards that limit, and custom agents use the same actions as everything else.",
+      "Your agent pauses until your actions reset on the 1st of the month, or until you upgrade. You're never charged extra, and a post that's already being made always finishes.",
   },
   {
     question: "Can I change or cancel my plan?",
@@ -91,7 +88,7 @@ const jsonLd = {
     {
       "@type": "Product",
       "@id": `${PAGE_URL}#product`,
-      name: "Talk to me Data AI Agents",
+      name: "Talk to me Data AI Social Media Agent",
       description: DESCRIPTION,
       url: PAGE_URL,
       brand: { "@type": "Brand", name: "Talk to me Data" },

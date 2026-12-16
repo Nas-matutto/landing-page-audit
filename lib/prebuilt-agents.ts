@@ -3,8 +3,9 @@
  * offers them.
  *
  * ⚠️ Mirrors the app (app-TTDM: lib/ready-made.ts → READY_MADE_TYPES, and the
- * cards in components/dashboard/ready-made-agents.tsx). Every one is included
- * on every plan, Starter too. Faces and bodies are copied from app-TTDM
+ * cards in components/dashboard/ready-made-agents.tsx). The social agent is
+ * on every plan; the other four are add-ons on paid plans only, at no extra
+ * cost (Nas, 2026-12-16; see lib/pricing.ts). Faces and bodies are copied from app-TTDM
  * public/faces and public/bodies: one colour per agent (Social pink, SEO
  * green, Website white, SDR red, Listening black).
  */

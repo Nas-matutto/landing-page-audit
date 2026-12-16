@@ -90,7 +90,7 @@ const FAQS = [
   {
     question: "How many changes can I make?",
     answer:
-      "As many as your actions cover. A change usually takes 5 to 15 actions, so the free Starter plan's 50 actions a month is enough to try it on your own site, and Solo's 450 is about 60 changes. Undo is always free.",
+      "As many as your actions cover. The Website Manager is an add-on on every paid plan, at no extra cost. A change usually takes 5 to 15 actions, so Solo's 450 actions a month is about 60 changes. Undo is always free.",
   },
   {
     question: "What can't it change?",

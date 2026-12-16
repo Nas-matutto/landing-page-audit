@@ -199,7 +199,7 @@ export default function AboutPage() {
               <p className="eyebrow mb-4 text-white/50">Get started</p>
               <h2 className="text-2xl font-semibold tracking-[-0.01em]">See what an agent can take off your plate</h2>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-white/65">
-                Start free with every pre-built agent, or book a call and we&apos;ll walk you through it.
+                Start free with the social media agent, or book a call and we&apos;ll walk you through it.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a

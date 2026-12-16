@@ -7,8 +7,13 @@
  * this file only describes them. Change both together.
  *
  * One meter (Nas, 2026-10-28): every agent's work is paid for in actions.
- * Every pre-built agent is on every plan, Starter too. Plans differ only in
- * actions, how many custom agents you can have, and autopilot (PLAN_RAILS).
+ *
+ * Social first (Nas, 2026-12-16): pricing is sold around the social media
+ * agent. Starter has the social agent only. The other pre-built agents are
+ * add-ons on the paid plans, at no extra cost, using the same actions. The
+ * paid plans have no social limits of their own: they differ only in actions
+ * and custom agents. Don't write "from $0" or "no card required": the free
+ * plan may change.
  */
 
 import type { PrebuiltAgentId } from "@/lib/prebuilt-agents"
@@ -24,6 +29,8 @@ export interface Plan {
   customAgents: number
   /** PLAN_RAILS.background + sendEmail: agents work on their own, post and send. */
   autopilot: boolean
+  /** The add-on agents (SEO & GEO, Website, SDR, Social Listening). Paid plans only. */
+  addOns: boolean
   /** What the plan means for you, in one line. */
   role: string
   description: string
@@ -38,8 +45,9 @@ export const PLANS: Plan[] = [
     actions: 50,
     customAgents: 0,
     autopilot: false,
-    role: "Try every agent",
-    description: "Try every pre-built agent and see it work. No card required.",
+    addOns: false,
+    role: "Try your social media agent",
+    description: "Try the social media agent on your own account: analysis, competitor research and posts built when you ask.",
   },
   {
     id: "solo",
@@ -48,8 +56,9 @@ export const PLANS: Plan[] = [
     actions: 450,
     customAgents: 1,
     autopilot: true,
-    role: "Your agents work on their own",
-    description: "For one person growing a brand, with agents that plan and follow up for you.",
+    addOns: true,
+    role: "Your social media on autopilot",
+    description: "For one person growing a brand. Your agent creates, schedules and posts for you, on autopilot.",
   },
   {
     id: "grow",
@@ -58,8 +67,9 @@ export const PLANS: Plan[] = [
     actions: 900,
     customAgents: 2,
     autopilot: true,
-    role: "Twice the work, every month",
-    description: "For a business running several agents across its workflows.",
+    addOns: true,
+    role: "Twice the posts, every month",
+    description: "For businesses posting several times a week across their channels.",
     highlight: "Most popular",
   },
   {
@@ -69,8 +79,9 @@ export const PLANS: Plan[] = [
     actions: 1800,
     customAgents: 4,
     autopilot: true,
-    role: "Agents across the whole business",
-    description: "For teams putting agents to work across the whole company.",
+    addOns: true,
+    role: "Post every day, all month",
+    description: "For brands and teams posting every day.",
   },
 ]
 
@@ -80,34 +91,39 @@ export function customAgentsLabel(n: number): string {
   return `Up to ${n} custom agents, built with you`
 }
 
-/** A plan card's bullets: what's included, then (Starter only) what isn't. */
+/**
+ * Where the social agent schedules and posts on its own (Nas, 2026-12-16).
+ * LinkedIn only through "Post now"; Pinterest is coming soon.
+ */
+export const AUTO_POST_PLATFORMS = ["Instagram", "TikTok", "Facebook", "X", "Threads"]
+
+/** A plan card's social bullets: what's included, then (Starter only) what isn't. */
 export function planPoints(plan: Plan): { points: string[]; missing: string[] } {
-  const actions = `${plan.actions.toLocaleString("en-US")} actions a month`
   if (!plan.autopilot) {
     return {
-      points: [actions, "All 5 pre-built agents", "Your agents work when you ask them"],
-      missing: ["No autopilot: nothing runs on its own", "Doesn't post or send emails for you", "No custom agents"],
+      points: ["Account analysis when you ask", "Competitor research in your niche", "Posts built and designed when you ask"],
+      missing: ["No scheduling or autopilot posting", "No add-on agents", "No custom agents"],
     }
   }
   return {
     points: [
-      actions,
-      "All 5 pre-built agents",
-      "Autopilot: your agents work on their own",
-      "Weekly refreshes, scheduled runs and daily leads",
-      "Posts to Instagram and sends your emails",
+      "Autopilot: a new post every 7, 4, 3 or 2 days",
+      `Schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}`,
+      "Weekly analysis, refreshed for you",
+      "Competitor tracking in your niche",
       customAgentsLabel(plan.customAgents),
     ],
     missing: [],
   }
 }
 
-export const AI_NATIVE_FEATURES = [
-  { title: "Unlimited agents and actions", body: "No caps and no meter to watch." },
-  { title: "Built and run for you", body: "We design, build and look after every agent." },
-  { title: "Custom integrations", body: "Your own systems, data and internal tools." },
-  { title: "A dedicated AI team", body: "People who know your business, on call." },
-]
+/** "a, b and c" */
+export function listOf(items: string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`
+}
+
+/** The pre-built agents that come on top of the social agent, on paid plans. */
+export const ADD_ON_AGENT_IDS: PrebuiltAgentId[] = ["seo_manager", "website_manager", "sdr_agent", "social_listening"]
 
 // ── What counts as an action (app-TTDM lib/action-costs.ts) ─────────────────
 
@@ -129,7 +145,7 @@ export const ACTION_CATALOG: Record<CostKey, { title: string; costs: ActionCost[
       { what: "Your weekly analysis of an account", cost: "~6", typical: 6 },
       { what: "A finished post, from idea to designed", cost: "~11", typical: 11 },
       { what: "Finding competitors in your niche", cost: "10–15", typical: 12 },
-      { what: "Posting it to Instagram for you", cost: "0", typical: 0 },
+      { what: "Scheduling and posting it for you", cost: "0", typical: 0 },
     ],
   },
   seo_manager: {
@@ -188,15 +204,16 @@ export const TYPICAL = {
   change: ACTION_CATALOG.website_manager.costs[0].typical,
 }
 
-/** "≈ 40 finished posts or 110 leads": what a plan's actions buy. */
-export function buysLine(actions: number): string {
-  return `≈ ${howMany(actions, TYPICAL.post)} finished posts or ${howMany(actions, TYPICAL.lead)} leads`
+/** "≈ 40 finished posts a month": what a plan's actions buy. */
+export function postsLine(actions: number): string {
+  return `≈ ${howMany(actions, TYPICAL.post)} finished posts a month`
 }
 
 // ── Plan finder ─────────────────────────────────────────────────────────────
 
 /**
- * One slider per kind of work, priced from the catalog above. SEO's "fix or
+ * One slider per kind of work, priced from the catalog above. Social posts
+ * lead; the rest are add-on work, folded away on the page. SEO's "fix or
  * page" averages a fix (~5) and a blog post (~15); a custom-agent task is a
  * mid-sized job (~10).
  */
@@ -210,7 +227,7 @@ export interface FinderWork {
 }
 
 export const FINDER_WORK: FinderWork[] = [
-  { key: "social_manager", label: "Finished social posts", unit: "posts", max: 60, step: 1, each: TYPICAL.post },
+  { key: "social_manager", label: "Finished social posts", unit: "posts", max: 160, step: 2, each: TYPICAL.post },
   { key: "seo_manager", label: "SEO fixes and new pages", unit: "fixes", max: 40, step: 1, each: 10 },
   { key: "website_manager", label: "Changes to your website", unit: "changes", max: 100, step: 1, each: TYPICAL.change },
   { key: "sdr_agent", label: "Leads found and written to", unit: "leads", max: 400, step: 10, each: TYPICAL.lead },
@@ -241,11 +258,21 @@ export function monthlyActions(input: FinderInput): number {
   return FINDER_WORK.reduce((sum, w) => sum + input.work[w.key] * w.each, 0)
 }
 
+/** Whether any of this work is for an add-on agent. */
+export function usesAddOns(input: FinderInput): boolean {
+  return ADD_ON_AGENT_IDS.some((id) => input.work[id] > 0)
+}
+
 /** The cheapest plan that covers this work, or AI Native. */
 export function recommend(input: FinderInput): Recommendation {
   const used = monthlyActions(input)
+  const addOns = usesAddOns(input)
   const plan = PLANS.find(
-    (p) => used <= p.actions && input.customAgents <= p.customAgents && (!input.autopilot || p.autopilot),
+    (p) =>
+      used <= p.actions &&
+      input.customAgents <= p.customAgents &&
+      (!input.autopilot || p.autopilot) &&
+      (!addOns || p.addOns),
   )
   return { plan: plan ?? null, used }
 }

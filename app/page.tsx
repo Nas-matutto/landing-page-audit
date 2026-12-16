@@ -80,7 +80,7 @@ const FAQS = [
   {
     question: "Which social media platforms can it post to?",
     answer:
-      "Your Talk to me Data Social Media AI Agent can analyse and post to Instagram, X, Facebook and LinkedIn. YouTube, Threads and Pinterest will soon be enabled. It can also analyse all your social channels to identify patterns and breakout posts, and give you up to date recommendations.",
+      "Your Talk to me Data Social Media AI Agent schedules and posts to Instagram, TikTok, Facebook, X and Threads, on autopilot if you like. LinkedIn posts go out when you press Post now, and Pinterest is coming soon. It also analyses Instagram, TikTok, YouTube and Facebook Pages to find your patterns and breakout posts, and gives you up to date recommendations.",
   },
   {
     question: "How does it know what to post?",
@@ -110,12 +110,12 @@ const FAQS = [
   {
     question: "Is it free to start?",
     answer:
-      "Yes. The Starter plan is free forever, with 50 actions a month and no card needed. That is enough to analyse your account, research competitors and build posts when you ask. You see your first analysis within minutes.",
+      "Yes. The Starter plan is free, with 50 actions a month. That is enough to analyse your account, research competitors and build posts when you ask. You see your first analysis within minutes.",
   },
   {
     question: "How much does the AI social media agent cost?",
     answer:
-      "Starter is free. Paid plans are Solo at $29 a month, Grow at $49 and Scale at $99. You pay for the work your agent does, not per agent: a finished post is about 11 actions, so Solo's 450 actions make about 40 posts a month.",
+      "Starter is free. Paid plans are Solo at $29 a month, Grow at $49 and Scale at $99. You pay for the work your agent does, not per channel: a finished post is about 11 actions, so Solo's 450 actions make about 40 posts a month.",
   },
   {
     question: "How is it different from a scheduler like Buffer or Later?",
@@ -135,7 +135,7 @@ const FAQS = [
   {
     question: "Do you have agents for other jobs?",
     answer:
-      "Yes. Every plan also includes the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent. Need something else, like chasing invoices or sending a weekly report? Request a custom agent and we build it around how your team works.",
+      "Yes. Every paid plan also includes the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent as add-ons, at no extra cost. Need something else, like chasing invoices or sending a weekly report? Request a custom agent and we build it around how your team works.",
   },
 ]
 

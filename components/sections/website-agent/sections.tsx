@@ -147,7 +147,7 @@ export function WebsiteFinalCta() {
         <div className="relative z-10 max-w-xl">
           <h2 className="display text-[clamp(2.25rem,5vw,3.75rem)] text-white!">Hand your website to an agent</h2>
           <p className="mt-6 max-w-md text-lg font-light leading-snug text-white/65">
-            Connect your site, tell it what to change, and watch it go live. Start free with 3 changes a month.
+            Connect your site, tell it what to change, and watch it go live. Included on every paid plan.
           </p>
           <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <a

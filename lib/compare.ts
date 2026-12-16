@@ -129,7 +129,7 @@ export const COMPARISONS: Comparison[] = [
       { label: "Google Business Profile, Substack", us: "No", them: "Yes" },
     ],
     pricingIntro:
-      "Buffer charges per channel. Talk to me Data charges for the work the agent does, in actions, with every agent included on every plan.",
+      "Buffer charges per channel. Talk to me Data charges for the work the agent does, in actions, not per channel.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "Free: 3 channels, 10 scheduled posts per channel, 1 user" },
       { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Essentials: $5 per channel a month billed yearly ($60 a year per channel); monthly billing costs more" },

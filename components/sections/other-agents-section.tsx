@@ -63,9 +63,9 @@ export function OtherAgentsSection() {
               Can I use other AI agents with Talk to me Data?
             </h2>
             <p className="lede mx-auto mt-6 max-w-3xl text-base sm:text-lg">
-              Yes. The social media agent is where most people start and the one they use most, but every plan also
-              includes agents for SEO, your website, sales outreach and social listening. Add one whenever you&apos;re
-              ready, or ask us to build one for a job of your own.
+              Yes. The social media agent is where most people start and the one they use most, and every paid plan
+              also includes agents for SEO, your website, sales outreach and social listening, at no extra cost. Add
+              one whenever you&apos;re ready, or ask us to build one for a job of your own.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export function OtherAgentsSection() {
           </div>
 
           <p className="reveal mt-10 text-center text-sm text-quiet">
-            All five ready-made agents come with every plan, the free one too.{" "}
+            The four add-on agents come with every paid plan, at no extra cost.{" "}
             <Link href="/agents" className="font-semibold text-ink underline-offset-4 hover:underline">
               Explore all agents
             </Link>

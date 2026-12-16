@@ -80,9 +80,9 @@ const FAQS = [
       "No. Replies are written to help first: they answer the question the person asked, in a natural voice, with no hard sell. That's what makes people want to hear more.",
   },
   {
-    question: "Is it free to start?",
+    question: "Which plans include it?",
     answer:
-      "Yes. The social listening agent is included on every plan, Starter too. Sign up, describe who you want to reach and see your first matches.",
+      "The social listening agent is an add-on on every paid plan, from Solo at $29 a month, at no extra cost. It uses the same monthly actions as your other agents. Sign up, describe who you want to reach and see your first matches.",
   },
 ]
 

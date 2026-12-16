@@ -27,7 +27,7 @@ const PATHS = [
   {
     eyebrow: "Pre-built agents",
     title: "Working for you in minutes",
-    steps: ["Sign up free, no card needed", "Pick an agent and connect your account", "Watch the results come in"],
+    steps: ["Sign up free", "Pick an agent and connect your account", "Watch the results come in"],
     cta: { label: "Start free", href: SIGNUP_URL, external: true },
   },
   {
@@ -85,7 +85,7 @@ export function AgentsPageContent() {
                 Book a free call
               </Link>
             </div>
-            <p className="mt-5 text-[13px] text-faint">Every agent free to try · 50 actions a month · No card required</p>
+            <p className="mt-5 text-[13px] text-faint">Social media agent free to try · Add-on agents on paid plans</p>
           </div>
 
           {/* Brand ambassador — waves hello beside the headline; stacks under the CTAs on mobile */}
@@ -119,8 +119,8 @@ export function AgentsPageContent() {
                 Five agents, ready to work today
               </h2>
               <p className="lede mx-auto max-w-xl text-lg">
-                Every one is included on every plan, the free one too. Pick an agent, connect your account and it gets
-                to work.
+                The social media agent is on every plan, the free one too, and the other four come with every paid
+                plan. Pick an agent, connect your account and it gets to work.
               </p>
             </div>
 
@@ -296,7 +296,7 @@ export function AgentsPageContent() {
                 Book a free call
               </Link>
             </div>
-            <p className="mt-6 text-[13px] text-faint">Free forever plan · No card required · Cancel any time</p>
+            <p className="mt-6 text-[13px] text-faint">Free plan to start · Cancel any time</p>
           </div>
         </div>
       </section>

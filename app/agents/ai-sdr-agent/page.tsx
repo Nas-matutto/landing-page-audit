@@ -86,9 +86,9 @@ const FAQS = [
       "A lead list hands you names and leaves the work to you. Your agent finds the leads, tells you why each one fits right now, writes to them and follows up. You get conversations, not a spreadsheet.",
   },
   {
-    question: "Is it free to start?",
+    question: "Which plans include it?",
     answer:
-      "Yes. The SDR agent is included on every plan, Starter too. Sign up, describe who you sell to and see your first leads and emails in minutes.",
+      "The SDR agent is an add-on on every paid plan, from Solo at $29 a month, at no extra cost. It uses the same monthly actions as your other agents. Sign up, describe who you sell to and see your first leads and emails in minutes.",
   },
 ]
 
