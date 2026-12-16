@@ -12,7 +12,7 @@
  * agent. Starter has the social agent only. The other pre-built agents are
  * add-ons on the paid plans, at no extra cost, using the same actions. The
  * paid plans have no social limits of their own: they differ only in actions
- * and custom agents, which come with Scale only. Don't write "from $0" or
+ * and custom agents: Scale only, one per account. Don't write "from $0" or
  * "no card required": the free plan may change.
  *
  * Resets (app-TTDM lib/billing-period.ts): a paid plan's actions reset each
@@ -80,7 +80,7 @@ export const PLANS: Plan[] = [
     name: "Scale",
     price: 99,
     actions: 1800,
-    customAgents: 4,
+    customAgents: 1,
     autopilot: true,
     addOns: true,
     role: "Post every day, all month",
@@ -108,7 +108,7 @@ export function planPoints(plan: Plan): { points: string[]; missing: string[] } 
   if (!plan.autopilot) {
     return {
       points: ["Account analysis when you ask", "Competitor research in your niche", "Posts built and designed when you ask"],
-      missing: ["No scheduling or autopilot posting", "No add-on agents", "No custom agents"],
+      missing: ["No scheduling or autopilot posting", "No Claude or ChatGPT connection (MCP)", "No add-on agents", "No custom agents"],
     }
   }
   const social = [
@@ -116,6 +116,8 @@ export function planPoints(plan: Plan): { points: string[]; missing: string[] } 
     `Schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}`,
     "Weekly analysis, refreshed for you",
     "Competitor tracking in your niche",
+    // app-TTDM lib/mcp/keys.ts: MCP_PAID_ONLY.
+    "Connects to Claude and ChatGPT (MCP)",
   ]
   return plan.customAgents > 0
     ? { points: [...social, customAgentsLabel(plan.customAgents)], missing: [] }
@@ -153,6 +155,7 @@ export const ACTION_CATALOG: Record<CostKey, { title: string; costs: ActionCost[
       { what: "Scheduling and posting it for you", cost: "0", typical: 0 },
       // app-TTDM lib/social/x-text.ts: X_POST_ACTIONS, X_LINK_POST_ACTIONS.
       { what: "Posting to X (20 with a link)", cost: "2", typical: 2 },
+      { what: "Asking Claude or ChatGPT about your data (MCP)", cost: "0", typical: 0 },
     ],
   },
   seo_manager: {

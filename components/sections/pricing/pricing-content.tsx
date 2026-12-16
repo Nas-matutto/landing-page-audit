@@ -341,8 +341,7 @@ function AddOnAgents() {
         </div>
 
         <p className="mt-6 text-center text-sm text-quiet">
-          Need something else? {CUSTOM_AGENTS_PLAN.name} also includes up to {CUSTOM_AGENTS_PLAN.customAgents} custom agents, built with you
-          around your own workflow.
+          Need something else? {CUSTOM_AGENTS_PLAN.name} also includes a custom agent, built with you around your own workflow.
         </p>
       </div>
     </section>

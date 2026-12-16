@@ -61,7 +61,11 @@ const FAQS = [
   },
   {
     question: "Can I use other AI agents too?",
-    answer: `Yes, on any paid plan. From ${SOLO.name} you can add the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent at no extra cost. They use the same monthly actions as your social agent. ${CUSTOM_AGENTS_PLAN.name} also includes up to ${CUSTOM_AGENTS_PLAN.customAgents} custom agents, built with you around your own workflow.`,
+    answer: `Yes, on any paid plan. From ${SOLO.name} you can add the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent at no extra cost. They use the same monthly actions as your social agent. ${CUSTOM_AGENTS_PLAN.name} also includes a custom agent, built with you around your own workflow.`,
+  },
+  {
+    question: "Can I use it with Claude or ChatGPT?",
+    answer: `Yes, on any paid plan. Create a key on the AI tools (MCP) page and connect Claude, ChatGPT or another AI tool to your social media agent. It can then read your accounts, posts, audience, competitors and content plan, and answer with your real numbers. The connection is read-only, and using it doesn't cost any actions. On Starter you need to upgrade to ${SOLO.name} or above to create a key.`,
   },
   {
     question: "What happens if I run out of actions?",

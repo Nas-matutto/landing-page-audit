@@ -135,7 +135,7 @@ const FAQS = [
   {
     question: "Do you have agents for other jobs?",
     answer:
-      "Yes. Every paid plan also includes the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent as add-ons, at no extra cost. Need something else, like chasing invoices or sending a weekly report? The Scale plan includes custom agents, built around how your team works.",
+      "Yes. Every paid plan also includes the SEO & GEO Manager, Website Manager, SDR AI Agent and Social Listening agent as add-ons, at no extra cost. Need something else, like chasing invoices or sending a weekly report? The Scale plan includes a custom agent, built around how your team works.",
   },
 ]
 

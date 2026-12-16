@@ -19,7 +19,7 @@ const { h2, p, ul, link } = legal
 
 export default function TermsOfServicePage() {
   return (
-    <LegalPage title="Terms of Service" lastUpdated="27 November 2026">
+    <LegalPage title="Terms of Service" lastUpdated="16 December 2026">
       <section>
         <p className={p}>
           These terms are the agreement between you and us for your use of Talk to Me Data. Please read them carefully. By creating an account or using the Service, you agree to them. If you don&rsquo;t agree, please don&rsquo;t use the Service.
@@ -71,9 +71,9 @@ export default function TermsOfServicePage() {
         <p className={p}>Talk to Me Data provides AI agents that work across the tools you use. Depending on your plan, this includes:</p>
         <ul className={ul}>
           <li><strong>General agents</strong> that can read and act on data in tools you connect (for example Gmail, Google Calendar, Google Sheets, Slack, Notion and others), on request or on a schedule you set.</li>
-          <li><strong>The Social Media Manager</strong>, which analyses public social media data for your accounts and competitors, suggests content, helps you design posts and, if you connect your accounts, publishes them to Instagram, Facebook or TikTok at the time you choose.</li>
+          <li><strong>The Social Media Manager</strong>, which analyses public social media data for your accounts and competitors, suggests content, helps you design posts and, if you connect your accounts, publishes them to Instagram, Facebook, TikTok, X or Threads at the time you choose.</li>
           <li><strong>The Property Leads agent</strong>, which uses US public property records to help you find potential leads.</li>
-          <li><strong>Custom agents</strong>, which we build for you after a kickoff call. Any extra terms for custom work will be agreed with you in writing.</li>
+          <li><strong>Custom agents</strong>, which we build for you after a kickoff call. Custom agents are available on the Scale plan only, which includes one custom agent. Any extra terms for custom work will be agreed with you in writing.</li>
         </ul>
         <p className={p}>
           We keep improving the Service, so features may change. If we remove a feature that is a significant part of what you pay for, we will tell you in advance and, if you are on a paid plan, you may cancel and get a pro-rata refund for the rest of your current billing period.
@@ -88,7 +88,7 @@ export default function TermsOfServicePage() {
         <h2 className={h2}>5. Plans, actions and payment</h2>
         <ul className={ul}>
           <li><strong>Plans.</strong> We offer a free Starter plan and paid plans. The current plans, prices and what each one includes (number of agents, monthly actions and other limits) are shown on our pricing and billing pages when you sign up or upgrade.</li>
-          <li><strong>Actions.</strong> Most things an agent does use &ldquo;actions&rdquo;, for example a data pull, a tool call or a piece of AI writing. Each plan includes a monthly allowance of actions that resets on the 1st of each calendar month. Unused actions don&rsquo;t carry over. When you run out, agents pause until the allowance resets or you upgrade. Because the allowance is checked before a task starts, one task in progress may finish slightly over the limit. We won&rsquo;t charge you for that.</li>
+          <li><strong>Actions.</strong> Most things an agent does use &ldquo;actions&rdquo;, for example a data pull, a tool call or a piece of AI writing. Each plan includes a monthly allowance of actions. On a paid plan, the allowance resets each month on the day of the month your paid subscription started: for example, if you upgraded on the 9th, it resets on the 9th of every month. If that day doesn&rsquo;t exist in a month, it resets on the last day of that month. On the free Starter plan, it resets on the 1st of each calendar month. Unused actions don&rsquo;t carry over. When you run out, agents pause until the allowance resets or you upgrade. Because the allowance is checked before a task starts, one task in progress may finish slightly over the limit. We won&rsquo;t charge you for that.</li>
           <li><strong>Billing.</strong> Paid plans are billed <strong>monthly in advance</strong> and <strong>renew automatically</strong> each month until you cancel. Payments are taken by our payment provider, Stripe. Prices are in the currency shown at checkout and include or exclude VAT as stated there.</li>
           <li><strong>Free trials and promotional offers.</strong> If we give you a free month or other offer, we&rsquo;ll tell you the terms when you claim it, including when paid billing starts and how to cancel before it does.</li>
           <li><strong>Failed payments.</strong> If a payment fails, we&rsquo;ll let you know and may retry it. If it still hasn&rsquo;t been paid after 14 days, we may downgrade your account to the free plan.</li>

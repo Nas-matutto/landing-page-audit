@@ -76,7 +76,7 @@ const FAQS = [
   {
     question: "How much does it cost?",
     answer:
-      "A reporting agent is a custom agent, so it comes with the Scale plan at $99 a month. Scale includes up to 4 custom agents that run on their own schedule and send reports without being asked. Every plan is on our pricing page at talktomedata.com/pricing.",
+      "A reporting agent is a custom agent, so it comes with the Scale plan at $99 a month. Scale includes one custom agent, built with you, that runs on its own schedule and sends reports without being asked. Every plan is on our pricing page at talktomedata.com/pricing.",
   },
   {
     question: "How long does it take to go live?",

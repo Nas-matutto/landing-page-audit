@@ -198,6 +198,12 @@ export function PlanFinder() {
                     <span>Autopilot and scheduled posting included</span>
                   </li>
                 )}
+                {rec.plan && rec.plan.price > 0 && (
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+                    <span>Connects to Claude and ChatGPT (MCP)</span>
+                  </li>
+                )}
                 {rec.plan?.addOns && usesAddOns(input) && (
                   <li className="flex items-start gap-2">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-white" />
