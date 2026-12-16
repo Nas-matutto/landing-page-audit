@@ -11,7 +11,7 @@ const PAGE_URL = `${BASE_URL}/pricing`
 
 const TITLE = "AI Agent Pricing, From $0 a Month | Talk to me Data"
 const DESCRIPTION =
-  "Every plan includes all five pre-built AI agents: Social Media, SEO & GEO, Website, SDR and Social Listening. Pay for actions, not agents. Start free with 50 actions a month, then Solo ($49), Grow ($99) or Scale ($199)."
+  "Every plan includes all five pre-built AI agents: Social Media, SEO & GEO, Website, SDR and Social Listening. Pay for actions, not agents. Start free with 50 actions a month, then Solo ($29), Grow ($49) or Scale ($99)."
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -44,7 +44,7 @@ export const PLANS: Plan[] = [
   {
     id: "solo",
     name: "Solo",
-    price: 49,
+    price: 29,
     actions: 450,
     customAgents: 1,
     autopilot: true,
@@ -54,7 +54,7 @@ export const PLANS: Plan[] = [
   {
     id: "grow",
     name: "Grow",
-    price: 99,
+    price: 49,
     actions: 900,
     customAgents: 2,
     autopilot: true,
@@ -65,7 +65,7 @@ export const PLANS: Plan[] = [
   {
     id: "scale",
     name: "Scale",
-    price: 199,
+    price: 99,
     actions: 1800,
     customAgents: 4,
     autopilot: true,

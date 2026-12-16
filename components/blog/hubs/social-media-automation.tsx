@@ -103,7 +103,7 @@ export const SOCIAL_HUB = {
     {
       question: "How much does social media automation cost?",
       answer:
-        "Scheduling tools start low: Buffer from $5 per channel a month billed yearly, Later from $18.75 a month billed yearly, Hootsuite from $99 per user a month billed yearly (prices from their sites, November 2026). AI agents that also create the posts cost more than a basic scheduler; Talk to me Data is free to start and $49 a month for autopilot and posting.",
+        "Scheduling tools start low: Buffer from $5 per channel a month billed yearly, Later from $18.75 a month billed yearly, Hootsuite from $99 per user a month billed yearly (prices from their sites, November 2026). AI agents that also create the posts cost more than a basic scheduler; Talk to me Data is free to start and $29 a month for autopilot and posting.",
     },
   ] satisfies Faq[],
 }
@@ -165,7 +165,7 @@ const TOOLS: Tool[] = [
     type: "AI social media agent",
     bestFor: "Small businesses that want the posts made for them, not just scheduled",
     free: "Yes, 50 actions a month",
-    price: "$49 a month (about 40 finished posts, autopilot and posting)",
+    price: "$29 a month (about 40 finished posts, autopilot and posting)",
     posts: "Instagram, TikTok, Facebook and X; LinkedIn on Post now; Pinterest coming soon",
     strengths: ["Creates posts from what already works on your account", "Designs carousels and images in your brand kit", "Autopilot: a new post every 7, 4, 3 or 2 days", "Competitor tracking on every plan"],
     limits: ["Doesn't post to Threads, YouTube or Bluesky (it emails you the finished post)", "Costs more than a basic scheduler"],

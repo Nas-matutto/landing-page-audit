@@ -41,7 +41,7 @@ const faqs: Faq[] = [
   {
     question: "How much does it cost to automate Instagram with AI?",
     answer:
-      "You can start for free. The Starter plan is free forever with 50 actions a month, enough to analyze your account, research competitors and build posts when you ask. Autopilot and posting to Instagram for you start on the Solo plan at $49 a month.",
+      "You can start for free. The Starter plan is free forever with 50 actions a month, enough to analyze your account, research competitors and build posts when you ask. Autopilot, where the agent makes and posts new content on its own, starts on the Solo plan at $29 a month.",
   },
   {
     question: "How often should an AI agent post to Instagram?",

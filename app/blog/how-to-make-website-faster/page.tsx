@@ -665,7 +665,7 @@ export default function BlogPost() {
                 <tr>
                   <td className="border border-hairline p-4">Comprehensive Analysis</td>
                   <td className="border border-hairline p-4"><strong>Talk to me Data (Free tier)</strong></td>
-                  <td className="border border-hairline p-4">Talk to me Data Pro ($29/mo)</td>
+                  <td className="border border-hairline p-4">Talk to me Data Solo ($29/mo)</td>
                 </tr>
               </tbody>
             </table>

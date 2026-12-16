@@ -93,7 +93,7 @@ const FAQS = [
   },
   {
     question: "How much does it cost?",
-    answer: "It runs as a custom agent on our standard plans, starting with Solo at $49 a month. Every plan is on our pricing page at talktomedata.com/pricing.",
+    answer: "It runs as a custom agent on our standard plans, starting with Solo at $29 a month. Every plan is on our pricing page at talktomedata.com/pricing.",
   },
 ]
 

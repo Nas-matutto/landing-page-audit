@@ -115,7 +115,7 @@ const FAQS = [
   {
     question: "How much does the AI social media agent cost?",
     answer:
-      "Starter is free. Paid plans are Solo at $49 a month, Grow at $99 and Scale at $199. You pay for the work your agent does, not per agent: a finished post is about 11 actions, so Solo's 450 actions make about 40 posts a month.",
+      "Starter is free. Paid plans are Solo at $29 a month, Grow at $49 and Scale at $99. You pay for the work your agent does, not per agent: a finished post is about 11 actions, so Solo's 450 actions make about 40 posts a month.",
   },
   {
     question: "How is it different from a scheduler like Buffer or Later?",

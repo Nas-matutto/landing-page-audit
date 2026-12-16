@@ -106,7 +106,7 @@ export const COMPARISONS: Comparison[] = [
       { label: "Autopilot", us: "Yes, a new post every 7, 4, 3 or 2 days (from Solo)", them: "No, you fill the queue" },
       { label: "Competitor tracking", us: "Yes, it suggests accounts like yours and flags their breakout posts", them: "Not on Buffer's pricing page" },
       { label: "Free plan", us: "Yes: Starter, 50 actions a month", them: "Yes: 3 channels, 10 scheduled posts per channel" },
-      { label: "Starting paid price", us: "$49 a month (Solo)", them: "$5 per channel a month, billed yearly (Essentials)" },
+      { label: "Starting paid price", us: "$29 a month (Solo)", them: "$5 per channel a month, billed yearly (Essentials)" },
     ],
     creating: [
       "This is the biggest difference between the two. Buffer expects you to bring the post. You write the caption, make the image in Canva or upload a video, and Buffer's AI Assistant can help you rewrite or repurpose the text.",
@@ -132,15 +132,15 @@ export const COMPARISONS: Comparison[] = [
       "Buffer charges per channel. Talk to me Data charges for the work the agent does, in actions, with every agent included on every plan.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "Free: 3 channels, 10 scheduled posts per channel, 1 user" },
-      { label: "Entry plan", us: "Solo: $49 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Essentials: $5 per channel a month billed yearly ($60 a year per channel); monthly billing costs more" },
-      { label: "Next plan up", us: "Grow: $99 a month, 900 actions", them: "Team: $10 per channel a month billed yearly ($120 a year per channel), unlimited team members" },
-      { label: "Top self-serve plan", us: "Scale: $199 a month, 1,800 actions", them: "Team, with lower per-channel prices above 10 channels" },
+      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Essentials: $5 per channel a month billed yearly ($60 a year per channel); monthly billing costs more" },
+      { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Team: $10 per channel a month billed yearly ($120 a year per channel), unlimited team members" },
+      { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Team, with lower per-channel prices above 10 channels" },
       { label: "Free trial", us: "Starter is free forever", them: "14 days on paid plans" },
     ],
     costExample: [
       "Take a small business posting 3 times a week (about 13 posts a month) to Instagram, TikTok and Facebook.",
       "On Buffer Essentials that's 3 channels at $5, so $15 a month on yearly billing. You still write, design and film every one of those 13 posts yourself.",
-      "On Talk to me Data, a finished post (from idea to designed) is about 11 actions, so 13 posts is about 143 actions. That fits in Solo's 450 actions for $49 a month, and posting them costs no extra actions. The agent makes the posts as well as publishing them.",
+      "On Talk to me Data, a finished post (from idea to designed) is about 11 actions, so 13 posts is about 143 actions. That fits in Solo's 450 actions for $29 a month, and posting them costs no extra actions. The agent makes the posts as well as publishing them.",
       "Buffer is cheaper for scheduling. The real question is whether you want to keep making the posts yourself.",
     ],
     pickUsIf: [
@@ -183,7 +183,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Which is cheaper, Buffer or Talk to me Data?",
         answer:
-          "Buffer is cheaper for scheduling alone: 3 channels on Essentials cost $15 a month on yearly billing. Talk to me Data's Solo plan is $49 a month, but that includes creating about 40 finished posts, not just publishing them.",
+          "Buffer is cheaper for scheduling alone: 3 channels on Essentials cost $15 a month on yearly billing. Talk to me Data's Solo plan is $29 a month, but that includes creating about 40 finished posts, not just publishing them.",
       },
       {
         question: "Can I use Buffer and Talk to me Data together?",
@@ -225,7 +225,7 @@ export const COMPARISONS: Comparison[] = [
       { label: "Autopilot", us: "Yes, a new post every 7, 4, 3 or 2 days (from Solo)", them: "No, you plan each post" },
       { label: "Competitor tracking", us: "Yes, on every plan", them: "Competitive benchmarking on Scale only, up to 20 competitors" },
       { label: "Free plan", us: "Yes: Starter, 50 actions a month", them: "No, a 14-day free trial" },
-      { label: "Starting paid price", us: "$49 a month (Solo)", them: "$18.75 a month billed yearly, $25 billed monthly (Starter)" },
+      { label: "Starting paid price", us: "$29 a month (Solo)", them: "$18.75 a month billed yearly, $25 billed monthly (Starter)" },
     ],
     creating: [
       "Later is built around planning. You upload your photos and videos, edit them, arrange them on a visual calendar and see how your Instagram grid will look. Its AI Caption Writer can draft captions and ideas, paid for in AI credits: 5 a month on Starter, 50 on Growth and 100 on Scale.",
@@ -251,15 +251,15 @@ export const COMPARISONS: Comparison[] = [
       "Later charges by plan, with social sets (up to 8 profiles, one per platform), users and posts per profile capped on each. Talk to me Data charges for the work the agent does, in actions.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "None. 14-day free trial" },
-      { label: "Entry plan", us: "Solo: $49 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Starter: $18.75 a month billed yearly ($25 monthly). 1 social set, 1 user, 30 posts per profile a month" },
-      { label: "Next plan up", us: "Grow: $99 a month, 900 actions", them: "Growth: $37.50 a month billed yearly ($50 monthly). 2 social sets, 2 users, 180 posts per profile" },
-      { label: "Top self-serve plan", us: "Scale: $199 a month, 1,800 actions", them: "Scale: $82.50 a month billed yearly ($110 monthly). 6 social sets, 4 users, unlimited posts" },
+      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Starter: $18.75 a month billed yearly ($25 monthly). 1 social set, 1 user, 30 posts per profile a month" },
+      { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Growth: $37.50 a month billed yearly ($50 monthly). 2 social sets, 2 users, 180 posts per profile" },
+      { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Scale: $82.50 a month billed yearly ($110 monthly). 6 social sets, 4 users, unlimited posts" },
       { label: "Competitor tracking", us: "Every plan", them: "Scale only" },
     ],
     costExample: [
       "Take a small business posting 3 times a week (about 13 posts a month) to Instagram, TikTok and Facebook.",
       "Later Starter covers that for $18.75 a month on yearly billing, or $25 monthly, since it allows 30 posts per profile. You create every post yourself, with 5 AI credits a month for captions.",
-      "On Talk to me Data, a finished post is about 11 actions, so 13 posts is about 143 actions. That fits in Solo's 450 actions for $49 a month, and the agent creates the posts as well as publishing them. If you want competitor tracking on Later, that's the Scale plan at $82.50 a month billed yearly.",
+      "On Talk to me Data, a finished post is about 11 actions, so 13 posts is about 143 actions. That fits in Solo's 450 actions for $29 a month, and the agent creates the posts as well as publishing them. If you want competitor tracking on Later, that's the Scale plan at $82.50 a month billed yearly.",
     ],
     pickUsIf: [
       "You want the posts created for you, not just planned",
@@ -306,7 +306,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Which is cheaper, Later or Talk to me Data?",
         answer:
-          "For scheduling alone, Later is cheaper: Starter is $18.75 a month on yearly billing. Talk to me Data's paid plans start at $49 a month, which includes creating about 40 finished posts and competitor tracking, and it has a free plan to start.",
+          "For scheduling alone, Later is cheaper: Starter is $18.75 a month on yearly billing. Talk to me Data's paid plans start at $29 a month, which includes creating about 40 finished posts and competitor tracking, and it has a free plan to start.",
       },
     ],
     sources: [{ label: "Later pricing (plans, limits and platforms)", url: "https://later.com/pricing" }],
@@ -328,7 +328,7 @@ export const COMPARISONS: Comparison[] = [
     factsChecked: "2026-11-27",
 
     verdict:
-      "Pick Hootsuite if you're a team or agency that needs one place for publishing, an inbox, approvals and reporting across many accounts, and the budget for per-user pricing. Pick Talk to me Data if you're a small business that wants the posts made and posted for you, from $49 a month or free to start.",
+      "Pick Hootsuite if you're a team or agency that needs one place for publishing, an inbox, approvals and reporting across many accounts, and the budget for per-user pricing. Pick Talk to me Data if you're a small business that wants the posts made and posted for you, from $29 a month or free to start.",
     nasTake: "",
     weTried: "",
 
@@ -343,7 +343,7 @@ export const COMPARISONS: Comparison[] = [
       { label: "Autopilot", us: "Yes, a new post every 7, 4, 3 or 2 days (from Solo)", them: "No, you schedule each post" },
       { label: "Competitor tracking", us: "Yes, on every plan", them: "Benchmarking: 5 competitors on Standard, 20 on Professional and up" },
       { label: "Free plan", us: "Yes: Starter, 50 actions a month", them: "No, a 14-day free trial" },
-      { label: "Starting paid price", us: "$49 a month (Solo)", them: "$99 per user a month billed yearly, $149 billed monthly (Standard)" },
+      { label: "Starting paid price", us: "$29 a month (Solo)", them: "$99 per user a month billed yearly, $149 billed monthly (Standard)" },
     ],
     creating: [
       "Hootsuite's AI assistant, Wisdom, can generate posts and images, improve captions and suggest hashtags, with 100 AI credits a month on paid plans. It also includes Canva and Adobe Express templates. You still decide what to post and put each one together.",
@@ -368,15 +368,15 @@ export const COMPARISONS: Comparison[] = [
       "Hootsuite charges per user, so the price grows with your team. Talk to me Data charges for the work the agent does, in actions, with every agent included.",
     pricing: [
       { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "None. 14-day free trial" },
-      { label: "Entry plan", us: "Solo: $49 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Standard: $99 per user a month billed yearly ($149 monthly). Up to 10 social accounts" },
-      { label: "Next plan up", us: "Grow: $99 a month, 900 actions", them: "Professional: $199 per user a month billed yearly ($299 monthly). Unlimited accounts" },
-      { label: "Top self-serve plan", us: "Scale: $199 a month, 1,800 actions", them: "Advanced: $399 per user a month billed yearly ($499 monthly)" },
+      { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 40 finished posts), autopilot and posting", them: "Standard: $99 per user a month billed yearly ($149 monthly). Up to 10 social accounts" },
+      { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Professional: $199 per user a month billed yearly ($299 monthly). Unlimited accounts" },
+      { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Advanced: $399 per user a month billed yearly ($499 monthly)" },
       { label: "Larger teams", us: "AI Native: unlimited agents, priced around your workflows", them: "Enterprise: custom pricing" },
     ],
     costExample: [
       "Take a small business with one person posting 3 times a week (about 13 posts a month) to Instagram, TikTok and Facebook.",
       "On Hootsuite Standard that's $99 a month on yearly billing ($1,188 a year), or $149 billed monthly, for one user. You create the posts, with Wisdom's AI credits to help.",
-      "On Talk to me Data, a finished post is about 11 actions, so 13 posts is about 143 actions. That fits in Solo's 450 actions for $49 a month, and the agent creates the posts as well as posting them. For a solo owner or a small team, that's about half the price of Hootsuite's entry plan.",
+      "On Talk to me Data, a finished post is about 11 actions, so 13 posts is about 143 actions. That fits in Solo's 450 actions for $29 a month, and the agent creates the posts as well as posting them. For a solo owner or a small team, that's less than a third of the price of Hootsuite's entry plan.",
     ],
     pickUsIf: [
       "You're a small business or creator, not a social media team",
@@ -398,7 +398,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Is Talk to me Data a good Hootsuite alternative?",
         answer:
-          "For small businesses and creators, yes. Hootsuite is a platform for social teams, priced per user. Talk to me Data is an AI agent that creates your posts, schedules them and can run on autopilot, from $49 a month. Teams that need a shared inbox, approvals and reporting are better served by Hootsuite.",
+          "For small businesses and creators, yes. Hootsuite is a platform for social teams, priced per user. Talk to me Data is an AI agent that creates your posts, schedules them and can run on autopilot, from $29 a month. Teams that need a shared inbox, approvals and reporting are better served by Hootsuite.",
       },
       {
         question: "How much does Hootsuite cost?",
@@ -423,7 +423,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Is Hootsuite worth it for a small business?",
         answer:
-          "It can be if several people manage many accounts and need an inbox and approvals. For one person or a small team that mainly needs posts made and published to Instagram, TikTok and Facebook, Hootsuite's per-user price is hard to justify next to an AI agent at $49 a month.",
+          "It can be if several people manage many accounts and need an inbox and approvals. For one person or a small team that mainly needs posts made and published to Instagram, TikTok and Facebook, Hootsuite's per-user price is hard to justify next to an AI agent at $29 a month.",
       },
     ],
     sources: [
