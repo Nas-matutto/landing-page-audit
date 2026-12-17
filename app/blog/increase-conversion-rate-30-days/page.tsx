@@ -136,7 +136,7 @@ export default function BlogPost() {
                 <tr className="bg-mist">
                   <td className="border border-hairline p-4 font-semibold">Week 4</td>
                   <td className="border border-hairline p-4">Testing & Refinement</td>
-                  <td className="border border-hairline p-4 text-accent font-semibold">Validation</td>
+                  <td className="border border-hairline p-4 text-ink font-semibold">Validation</td>
                   <td className="border border-hairline p-4">5-8 hours</td>
                 </tr>
               </tbody>

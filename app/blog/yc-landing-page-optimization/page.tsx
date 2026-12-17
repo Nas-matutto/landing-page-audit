@@ -283,7 +283,7 @@ export default function BlogPost() {
                 </tr>
                 <tr>
                   <td className="border border-hairline p-4">Enterprise only</td>
-                  <td className="border border-hairline p-4 text-accent font-semibold">Optional</td>
+                  <td className="border border-hairline p-4 text-ink font-semibold">Optional</td>
                   <td className="border border-hairline p-4">"Plans from $X" or range</td>
                 </tr>
                 <tr className="bg-mist">
