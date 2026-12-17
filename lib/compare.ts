@@ -131,7 +131,7 @@ export const COMPARISONS: Comparison[] = [
     pricingIntro:
       "Buffer charges per channel. Talk to me Data charges for the work the agent does, in actions, not per channel.",
     pricing: [
-      { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask; doesn't post for you", them: "Free: 3 channels, 10 scheduled posts per channel, 1 user" },
+      { label: "Free plan", us: "Starter: 50 actions a month. Builds posts when you ask, then schedules and posts them", them: "Free: 3 channels, 10 scheduled posts per channel, 1 user" },
       { label: "Entry plan", us: "Solo: $29 a month, 450 actions (about 35 finished posts), autopilot and posting", them: "Essentials: $5 per channel a month billed yearly ($60 a year per channel); monthly billing costs more" },
       { label: "Next plan up", us: "Grow: $49 a month, 900 actions", them: "Team: $10 per channel a month billed yearly ($120 a year per channel), unlimited team members" },
       { label: "Top self-serve plan", us: "Scale: $99 a month, 1,800 actions", them: "Team, with lower per-channel prices above 10 channels" },

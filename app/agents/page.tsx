@@ -5,7 +5,7 @@ import { AgentsPageContent } from "@/components/sections/agents-page-content"
 
 export const metadata: Metadata = {
   title: "AI Agents | Talk to me Data",
-  description: "Pre-built AI agents that grow your social media, rank your site on Google and in AI answers, update your website, fill your sales pipeline and find buyers in online conversations. Start free, or get a custom agent built around your workflow.",
+  description: "Start free with an AI agent that grows your social media: it creates, schedules and posts your content. Paid plans add agents for SEO and GEO, your website, sales outreach and social listening at no extra cost, and Scale includes a custom agent.",
   alternates: { canonical: "https://talktomedata.com/agents" },
 }
 

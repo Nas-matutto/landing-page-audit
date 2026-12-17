@@ -1,16 +1,28 @@
 import Link from "next/link"
 import Image from "next/image"
 import {
-  ArrowRight, ArrowUpRight, Wand2,
+  ArrowRight, ArrowUpRight, Check, Wand2,
   Server, Sparkles, Repeat, Activity, RefreshCw, Plug, Shield, LayoutDashboard,
   BarChart3, House, Receipt, Target,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { PREBUILT_AGENTS } from "@/lib/prebuilt-agents"
+import { ADD_ON_AGENT_IDS, CUSTOM_AGENTS_PLAN, PLANS, planPoints } from "@/lib/pricing"
 import { SIGNUP_URL } from "@/lib/links"
 import { IntegrationMarquee } from "@/components/ui/integration-marquee"
-import { PrebuiltAgentCard } from "@/components/sections/prebuilt-agent-card"
-import { AgentsRotatingWord } from "@/components/sections/agents-rotating-word"
+import { AgentFace, PrebuiltAgentCard } from "@/components/sections/prebuilt-agent-card"
+import { SocialAgentShowcase } from "@/components/sections/social-agent-showcase"
+
+// /agents: led by the social media agent, the one every plan includes, the
+// free one too (Nas, 2026-12-17). The other four ready-made agents are add-ons
+// on paid plans at no extra cost, and the custom agent comes with Scale. Plan
+// names, prices and what each plan includes come from lib/pricing.ts, so this
+// page moves with /pricing.
+
+const SOCIAL = PREBUILT_AGENTS.find((a) => a.id === "social_manager")!
+const ADD_ONS = ADD_ON_AGENT_IDS.map((id) => PREBUILT_AGENTS.find((a) => a.id === id)!)
+const [STARTER, SOLO] = PLANS
+const PAID_NAMES = PLANS.filter((p) => p.price > 0).map((p) => p.name)
 
 // ─── Custom agents we've built ──────────────────────────────────────────────
 
@@ -21,20 +33,24 @@ const CUSTOM_BUILDS: { title: string; result: string; href: string; Icon: Lucide
   { title: "Data Entry & Reporting", result: "Reports on schedule and 10+ hours of manual work back every week", href: "/agents/data-entry-reporting", Icon: BarChart3 },
 ]
 
-// ─── Two ways in ────────────────────────────────────────────────────────────
+// ─── Free to start, then paid ───────────────────────────────────────────────
 
 const PATHS = [
   {
-    eyebrow: "Pre-built agents",
-    title: "Working for you in minutes",
-    steps: ["Sign up free", "Pick an agent and connect your account", "Watch the results come in"],
+    eyebrow: "Free plan",
+    title: "Your social media agent",
+    steps: ["Sign up free", "Connect your social accounts", "Get your analysis and your first posts"],
     cta: { label: "Start free", href: SIGNUP_URL, external: true },
   },
   {
-    eyebrow: "Custom agents",
-    title: "Built around your workflow",
-    steps: ["Tell us the job in plain language", "We build it with you on a free call", "It does the work, every day"],
-    cta: { label: "Book a free call", href: "/book-demo", external: false },
+    eyebrow: "Paid plans",
+    title: "Autopilot and four more agents",
+    steps: [
+      `Upgrade to ${PAID_NAMES.slice(0, -1).join(", ")} or ${PAID_NAMES[PAID_NAMES.length - 1]}`,
+      "Switch on autopilot posting",
+      "Add the SEO, Website, SDR and Social Listening agents",
+    ],
+    cta: { label: "See plans", href: "/pricing#plans", external: false },
   },
 ]
 
@@ -42,7 +58,7 @@ const WE_HANDLE = [
   { icon: Server, title: "Runs around the clock", body: "Your agents live on our cloud. Nothing to install, host or maintain." },
   { icon: Sparkles, title: "The best AI, included", body: "Claude, ChatGPT and Gemini are built in. No API keys or AI accounts needed." },
   { icon: Repeat, title: "Works on autopilot", body: "On paid plans your agents run on their own: weekly refreshes, daily leads, posts on schedule." },
-  { icon: Plug, title: "Plugs into your tools", body: "Instagram, Search Console, GitHub, WordPress, Gmail, Outlook and more, in a few clicks." },
+  { icon: Plug, title: "Plugs into your tools", body: "Instagram, TikTok, Search Console, GitHub, WordPress, Gmail, Outlook and more, in a few clicks." },
   { icon: Activity, title: "Monitored 24/7", body: "If something breaks, we catch it and fix it before it costs you a result." },
   { icon: RefreshCw, title: "Gets better over time", body: "As AI improves, so do your agents. No upgrades for you to manage." },
   { icon: Shield, title: "Your data stays yours", body: "Isolated environments, never used for training. Secure by default." },
@@ -52,20 +68,26 @@ const WE_HANDLE = [
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export function AgentsPageContent() {
+  const starter = planPoints(STARTER).points
+  const paid = planPoints(SOLO).points
+
   return (
     <>
-      {/* ── Hero ── */}
+      {/* ── Hero: the social agent leads ── */}
       <section className="relative overflow-hidden bg-white pb-20 pt-36 sm:pt-44 lg:pb-24 lg:pt-40">
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10 lg:px-8">
           <div className="rise-in text-center lg:text-left">
-            <h1 className="display text-[clamp(2.5rem,6.5vw,4.5rem)]">AI agents built for</h1>
-            <div className="mb-8 mt-1 text-[clamp(2.5rem,6.5vw,4.5rem)]">
-              <AgentsRotatingWord className="lg:justify-start" />
-            </div>
+            <p className="eyebrow mb-5">AI agents</p>
+            {/* Two lines on desktop: the break only shows from lg. */}
+            <h1 className="display text-[clamp(2.5rem,6.5vw,4.5rem)]">
+              AI agents that start <br className="hidden lg:block" />
+              with <span className="mark-sweep">your social media</span>
+            </h1>
 
-            <p className="lede mx-auto mb-10 max-w-2xl text-lg lg:mx-0 lg:max-w-xl">
-              Pre-built agents that grow your social media, rank your site, update your website and fill your pipeline,
-              working from the day you sign up. Need something else? We build a custom agent around your workflow.
+            <p className="lede mx-auto mb-10 mt-6 max-w-2xl text-lg lg:mx-0 lg:max-w-xl">
+              Your social media agent is free to start. It learns what works on your accounts, then creates, schedules
+              and posts your content. Upgrade and four more agents join it, for SEO, your website, sales outreach and
+              social listening, at no extra cost.
             </p>
 
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
@@ -79,90 +101,160 @@ export function AgentsPageContent() {
                 </span>
               </a>
               <Link
-                href="/book-demo"
+                href="/pricing"
                 className="inline-flex w-full items-center justify-center rounded-full border border-hairline px-5 py-3 text-[15px] font-semibold tracking-[0.2px] text-ink transition-colors hover:bg-mist sm:w-auto"
               >
-                Book a free call
+                See plans
               </Link>
             </div>
-            <p className="mt-5 text-[13px] text-faint">Social media agent free to try · Add-on agents on paid plans</p>
+            <p className="mt-5 text-[13px] text-faint">Social media agent on every plan · Four more agents on paid plans</p>
           </div>
 
-          {/* Brand ambassador — waves hello beside the headline; stacks under the CTAs on mobile */}
-          <div className="rise-in relative mx-auto w-[180px] sm:w-[210px] lg:w-[250px] xl:w-[270px]" style={{ animationDelay: "0.15s" }}>
-            <div
-              aria-hidden
-              className="absolute -bottom-2 left-1/2 h-5 w-[78%] -translate-x-1/2 rounded-[50%] bg-ink/10 blur-md"
-            />
-            <div className="float-y">
-              <Image
-                src="/agent_ambassador_v3.webp"
-                alt="Talk to me Data's AI agent ambassador waving hello"
-                width={519}
-                height={1013}
-                priority
-                className="relative h-auto w-full select-none"
-                draggable={false}
-              />
+          {/* The social agent's own ambassador, in pink, waving beside the headline */}
+          {SOCIAL.body && (
+            <div className="rise-in relative mx-auto w-[170px] sm:w-[200px] lg:w-[240px] xl:w-[260px]" style={{ animationDelay: "0.15s" }}>
+              <div aria-hidden className="absolute -bottom-2 left-1/2 h-5 w-[78%] -translate-x-1/2 rounded-[50%] bg-ink/10 blur-md" />
+              <div className="float-y">
+                <Image
+                  src={SOCIAL.body.src}
+                  alt={SOCIAL.body.alt}
+                  width={SOCIAL.body.width}
+                  height={SOCIAL.body.height}
+                  priority
+                  className="relative h-auto w-full select-none"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── The social agent: try it, then what's free and what's paid ── */}
+      <section id="social-media-agent" className="scroll-mt-24 bg-white pb-24 sm:pb-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl">
+            <div className="reveal mb-12 text-center">
+              <p className="eyebrow mb-5">On every plan</p>
+              <h2 className="display mb-4 text-[clamp(1.75rem,4vw,2.75rem)]">Meet your social media agent</h2>
+              <p className="lede mx-auto max-w-xl text-lg">
+                Most people start here and use it most. Try the preview, then put it to work on your own accounts.
+              </p>
+            </div>
+
+            <div className="reveal">
+              <SocialAgentShowcase badge="Free to start" />
+            </div>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div className="reveal flex flex-col rounded-3xl border border-hairline bg-white p-6 sm:p-8">
+                <p className="eyebrow">Free on {STARTER.name}</p>
+                <p className="mt-2 text-xl font-semibold text-ink">Try it on your own account</p>
+                <ul className="mb-6 mt-5 space-y-2.5">
+                  {starter.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-[15px] text-quiet">
+                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ink" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <a href={SIGNUP_URL} className="group mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  Start free
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              </div>
+
+              <div className="reveal flex flex-col rounded-3xl bg-ink p-6 text-white sm:p-8">
+                <p className="eyebrow text-white/60!">From {SOLO.name}, ${SOLO.price} a month</p>
+                <p className="mt-2 text-xl font-semibold">Your social media on autopilot</p>
+                <ul className="mb-6 mt-5 space-y-2.5">
+                  {paid.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-[15px] text-white/75">
+                      <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-white" />
+                      {f}
+                    </li>
+                  ))}
+                  <li className="flex items-start gap-2.5 text-[15px] text-white/75">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-white" />
+                    Four add-on agents, at no extra cost
+                  </li>
+                </ul>
+                <Link href="/pricing#plans" className="group mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+                  Compare plans
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Explore Agents: the app's ready-made cards, plus custom ── */}
-      <section id="explore" className="py-24 sm:py-32 bg-white">
+      {/* ── Add-on agents: on paid plans, never the lead ── */}
+      <section id="add-on-agents" className="scroll-mt-24 border-y border-hairline bg-mist py-24 sm:py-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="reveal text-center mb-14">
-              <p className="eyebrow mb-5">Pre-built agents</p>
-              <h2 className="display mb-4 text-[clamp(1.75rem,4vw,2.75rem)]">
-                Five agents, ready to work today
-              </h2>
-              <p className="lede mx-auto max-w-xl text-lg">
-                The social media agent is on every plan, the free one too, and the other four come with every paid
-                plan. Pick an agent, connect your account and it gets to work.
+          <div className="mx-auto max-w-6xl">
+            <div className="reveal mb-14 text-center">
+              <p className="eyebrow mb-5">Add-on agents</p>
+              <h2 className="display mb-4 text-[clamp(1.75rem,4vw,2.75rem)]">Four more agents, on every paid plan</h2>
+              <p className="lede mx-auto max-w-2xl text-lg">
+                From {SOLO.name}, put these to work beside your social agent at no extra cost. They draw on the same
+                monthly actions, so there&apos;s nothing else to pay.
               </p>
+              <div className="mt-6 flex justify-center -space-x-1.5">
+                {ADD_ONS.map((a) => (
+                  <span key={a.id} title={a.title}>
+                    <AgentFace src={a.face} size={36} className="ring-2 ring-mist" />
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {PREBUILT_AGENTS.map((agent) => (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {ADD_ONS.map((agent) => (
                 <div key={agent.id} className="reveal">
                   <PrebuiltAgentCard agent={agent} />
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Custom agent: the light card beside the five dark ones */}
-              <div className="reveal">
+      {/* ── Custom agent: Scale only, one per account ── */}
+      <section id="custom-agents" className="scroll-mt-24 bg-white py-24 sm:py-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl">
+            <div className="reveal grid items-center gap-8 rounded-3xl border border-hairline bg-mist p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+              <div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-white text-ink">
+                  <Wand2 className="h-5 w-5" />
+                </div>
+                <p className="eyebrow mb-3 mt-6">Custom agent · On {CUSTOM_AGENTS_PLAN.name}</p>
+                <h2 className="display text-[clamp(1.75rem,4vw,2.5rem)]">Got a job none of these do?</h2>
+                <p className="lede mt-4 max-w-2xl text-lg">
+                  {CUSTOM_AGENTS_PLAN.name} includes one custom agent, built with you around your own workflow. Describe
+                  the job in plain language and we&apos;ll build an agent that does it for you, every day.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Link
                   href="/book-demo"
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-mist p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-white transition-opacity hover:opacity-85"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-white text-ink">
-                    <Wand2 className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-6 text-xl font-bold leading-tight tracking-tight text-ink sm:text-2xl">Custom agent</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-quiet">
-                    Got a job none of these do? Describe it in plain language and we&apos;ll build an agent that does it
-                    for you, every day.
-                  </p>
-                  <ul className="mb-6 mt-4 space-y-2 text-sm text-ink/80">
-                    {["Chase overdue invoices", "Log every sales call in your CRM", "Send a weekly KPI report to Slack"].map((idea) => (
-                      <li key={idea} className="flex items-center gap-2">
-                        <span className="h-1 w-1 shrink-0 rounded-full bg-ink" />
-                        {idea}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="mt-auto inline-flex items-center gap-2 self-start rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-opacity group-hover:opacity-85">
-                    Talk to us
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
+                  Book a free call
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/pricing#plans"
+                  className="inline-flex items-center justify-center rounded-full border border-hairline bg-white px-5 py-3 text-[15px] font-semibold text-ink transition-colors hover:bg-mist"
+                >
+                  See {CUSTOM_AGENTS_PLAN.name}
                 </Link>
               </div>
             </div>
 
             {/* Custom agents we've already built: proof the custom route delivers */}
-            <div className="reveal mt-16">
+            <div className="reveal mt-10">
               <p className="eyebrow mb-5 text-center">Custom agents we&apos;ve built</p>
               <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
                 {CUSTOM_BUILDS.map(({ title, result, href, Icon }) => (
@@ -183,17 +275,17 @@ export function AgentsPageContent() {
         </div>
       </section>
 
-      {/* ── Two ways in, and what we take care of ── */}
+      {/* ── How it works, and what we take care of ── */}
       <section className="border-y border-hairline bg-mist py-24 sm:py-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-              {/* Left: heading + the two paths */}
+              {/* Left: heading + free, then paid */}
               <div className="reveal lg:sticky lg:top-32">
                 <p className="eyebrow mb-5">How it works</p>
                 <h2 className="display mb-6 text-[clamp(2rem,4.5vw,3.25rem)]">
-                  Pick an agent, or get one built for you
+                  Start with social, add the rest when you&apos;re ready
                 </h2>
                 <p className="lede mb-8 text-lg">
                   Either way, you get the result without the setup. No servers, no AI accounts, no developer on your team.
@@ -272,11 +364,11 @@ export function AgentsPageContent() {
         <div className="container relative mx-auto px-4 text-center sm:px-6 lg:px-8">
           <div className="reveal">
             <h2 className="display text-[clamp(2rem,4.5vw,3.25rem)]">
-              Put your first agent to work today
+              Put your social media agent to work today
             </h2>
             <p className="lede mx-auto mt-6 max-w-xl text-lg">
-              Start free with any pre-built agent. Need a custom one? Book a free 20-minute call and we&apos;ll tell you
-              exactly what it can do for you.
+              Start free with your social media agent. When you&apos;re ready, upgrade for autopilot and four more agents
+              at no extra cost.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
@@ -290,10 +382,10 @@ export function AgentsPageContent() {
                 </span>
               </a>
               <Link
-                href="/book-demo"
+                href="/pricing"
                 className="inline-flex w-full items-center justify-center rounded-full border border-hairline bg-white px-5 py-3 text-[15px] font-semibold tracking-[0.2px] text-ink transition-colors hover:bg-mist sm:w-auto"
               >
-                Book a free call
+                See plans
               </Link>
             </div>
             <p className="mt-6 text-[13px] text-faint">Free plan to start · Cancel any time</p>

@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     question: "Is there a free plan?",
-    answer: `Yes. Starter is free. It includes your social media agent with ${STARTER.actions} actions a month, enough to analyse your account, research your competitors and build posts when you ask. Scheduling, autopilot posting and the add-on agents start on ${SOLO.name}.`,
+    answer: `Yes. Starter is free. It includes your social media agent with ${STARTER.actions} actions a month, enough to analyse your account, research your competitors and build posts when you ask, then schedule and post them. Autopilot and the add-on agents start on ${SOLO.name}.`,
   },
   {
     question: "How many posts do I get each month?",
@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     question: "When does autopilot start?",
-    answer: `On ${SOLO.name}. Switch it on and your agent builds a new post every 7, 4, 3 or 2 days and posts it on schedule. Most people review every post at first, then turn on autopilot once they trust it. On Starter your agent builds posts when you ask, and you post them yourself.`,
+    answer: `On ${SOLO.name}. Switch it on and your agent builds a new post every 7, 4, 3 or 2 days and posts it on schedule. Most people review every post at first, then turn on autopilot once they trust it. On Starter your agent builds posts when you ask, and schedules or posts them when you say.`,
   },
   {
     question: "What is an action?",

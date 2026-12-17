@@ -107,8 +107,9 @@ export const AUTO_POST_PLATFORMS = ["Instagram", "TikTok", "Facebook", "X", "Thr
 export function planPoints(plan: Plan): { points: string[]; missing: string[] } {
   if (!plan.autopilot) {
     return {
-      points: ["Account analysis when you ask", "Competitor research in your niche", "Posts built and designed when you ask"],
-      missing: ["No scheduling or autopilot posting", "No Claude or ChatGPT connection (MCP)", "No add-on agents", "No custom agents"],
+      // Starter keeps scheduling and posting; only autopilot is paid (Nas, 2026-12-16).
+      points: ["Account analysis when you ask", "Competitor research in your niche", "Posts built and designed when you ask", "Schedules and posts them when you say"],
+      missing: ["No autopilot posting", "No Claude or ChatGPT connection (MCP)", "No add-on agents", "No custom agents"],
     }
   }
   const social = [

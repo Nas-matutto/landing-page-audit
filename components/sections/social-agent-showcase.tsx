@@ -184,7 +184,8 @@ const DONE_LINES: Record<Intent, string> = {
 
 const POSE_FOR: Record<Phase, AmbassadorPose> = { idle: "wave", typing: "wave", working: "working", done: "thumbs-up" }
 
-export function SocialAgentShowcase() {
+/** `badge` is the tag above the title; the /agents page uses it to say the agent is free to start. */
+export function SocialAgentShowcase({ badge = "Ready-made agent" }: { badge?: string } = {}) {
   const [platformId, setPlatformId] = useState<PlatformId>("instagram")
   const [tab, setTab] = useState<TabId>("overview")
   const platform = PLATFORMS[platformId]
@@ -268,7 +269,7 @@ export function SocialAgentShowcase() {
           <div className="flex min-w-0 flex-col justify-center">
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 ring-1 ring-white/15 backdrop-blur">
               <Sparkles className="h-3 w-3" />
-              Ready-made agent
+              {badge}
             </span>
 
             <h3 className={cn(display.className, "mt-4 text-4xl font-bold tracking-tight sm:text-5xl")}>

@@ -8,6 +8,7 @@ import {
 } from "react-icons/si"
 import type { IconType } from "react-icons"
 import { SIGNUP_URL } from "@/lib/links"
+import { ADD_ON_AGENT_IDS } from "@/lib/pricing"
 import type { PrebuiltAgent, PrebuiltAgentId } from "@/lib/prebuilt-agents"
 import { cn } from "@/lib/utils"
 
@@ -109,8 +110,13 @@ export function AgentFace({ src, size = 40, className }: { src: string; size?: n
   )
 }
 
-/** `badge` swaps the "Free to start" tag for a highlight, like "Most popular". */
+/**
+ * `badge` swaps the plan tag for a highlight, like "Most popular". The social
+ * agent is free to start; the add-on agents come with paid plans, so their
+ * cards send people to the plans rather than straight to sign up.
+ */
 export function PrebuiltAgentCard({ agent, badge }: { agent: PrebuiltAgent; badge?: string }) {
+  const addOn = ADD_ON_AGENT_IDS.includes(agent.id)
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-ink p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/25">
       <AgentGlow id={agent.id} />
@@ -129,7 +135,7 @@ export function PrebuiltAgentCard({ agent, badge }: { agent: PrebuiltAgent; badg
             badge ? "bg-white text-ink" : "bg-white/15 ring-1 ring-white/20",
           )}
         >
-          {badge ?? "Free to start"}
+          {badge ?? (addOn ? "On paid plans" : "Free to start")}
         </span>
       </div>
 
@@ -151,13 +157,23 @@ export function PrebuiltAgentCard({ agent, badge }: { agent: PrebuiltAgent; badg
         </ul>
 
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a
-            href={SIGNUP_URL}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-colors hover:bg-mist"
-          >
-            Start free
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
+          {addOn ? (
+            <Link
+              href="/pricing#plans"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-colors hover:bg-mist"
+            >
+              See plans
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ) : (
+            <a
+              href={SIGNUP_URL}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-colors hover:bg-mist"
+            >
+              Start free
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          )}
           {agent.href && (
             <Link href={agent.href} className="text-sm font-semibold text-white/70 underline-offset-4 transition-colors hover:text-white hover:underline">
               See how it works

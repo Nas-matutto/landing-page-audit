@@ -39,7 +39,7 @@ export const PREBUILT_AGENTS: PrebuiltAgent[] = [
     features: [
       "Finds the formats and hooks that get you views",
       "Designs finished posts, ready to publish",
-      "Posts to Instagram for you at your best times",
+      "Schedules and posts to Instagram, TikTok, Facebook, X and Threads",
     ],
   },
   {
@@ -80,7 +80,7 @@ export const PREBUILT_AGENTS: PrebuiltAgent[] = [
     features: [
       "Finds B2B leads that match your ideal customer",
       "Writes a tailored email sequence for every lead",
-      "Sends from your own mailbox on paid plans",
+      "Sends from your own mailbox",
     ],
   },
   {
