@@ -19,7 +19,7 @@ const { h2, p, ul, link } = legal
 
 export default function TermsOfServicePage() {
   return (
-    <LegalPage title="Terms of Service" lastUpdated="16 December 2026">
+    <LegalPage title="Terms of Service" lastUpdated="20 December 2026">
       <section>
         <p className={p}>
           These terms are the agreement between you and us for your use of Talk to Me Data. Please read them carefully. By creating an account or using the Service, you agree to them. If you don&rsquo;t agree, please don&rsquo;t use the Service.
@@ -129,7 +129,10 @@ export default function TermsOfServicePage() {
             <strong>Publishing.</strong> We only publish a post when you choose &ldquo;Post now&rdquo; or schedule it to be posted automatically. <strong>You are responsible for reviewing every post before it is published</strong>, including any AI-generated text or images, and for any disclosures the platform or law requires (for example, marking paid partnerships or ads).
           </li>
           <li>Platforms can change or restrict their APIs, suspend our access, or reject posts at any time. We will tell you if a post fails, but we are not responsible for a platform&rsquo;s decisions or outages.</li>
-          <li>You can disconnect any tool or account at any time in the app.</li>
+          <li>
+            <strong>AI assistants you connect (MCP).</strong> On a paid plan, you can connect an AI assistant or app, such as Claude or ChatGPT, to your account. It can do only what you allowed when you connected it, using your plan and its actions the same way as the app. Anything it creates, schedules or publishes at your request counts as if you did it in the app, and the rules above on reviewing posts apply. For TikTok, you answer TikTok&rsquo;s questions and press Post yourself. The assistant is provided by its own company under its own terms, and we are not responsible for what it says, or for what it does with the data you let it see.
+          </li>
+          <li>You can disconnect any tool, account or AI assistant at any time in the app.</li>
         </ul>
       </section>
 

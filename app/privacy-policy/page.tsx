@@ -19,7 +19,7 @@ const { h2, h3, p, ul, ol } = legal
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="14 December 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="20 December 2026">
       {/* Intro */}
       <section>
         <p className={p}>
@@ -334,7 +334,7 @@ export default function PrivacyPolicyPage() {
           />
         </div>
         <p id="ai-tools-you-connect" className={`${p} scroll-mt-32`}>
-          <strong>AI tools and apps you connect (MCP).</strong> On a paid plan, you can create an access key on the AI tools (MCP) page and use it to connect Talk to Me Data to an AI assistant or app you choose, such as Claude, ChatGPT or another social media tool. That tool can then read your Social Media Manager data: your accounts, posts and their results, follower history, audience insights (including YouTube Analytics figures if you connected a channel), hooks, competitors, content plan, brand guide, comments and tracked links. It cannot post, change or delete anything. We send this data only to that tool, and only when it asks using your key. You choose the tool and it is not one of our service providers, so its own terms and privacy policy cover what it does with the data. You can delete a key on the same page at any time, and the tool loses access straight away.
+          <strong>AI tools and apps you connect (MCP).</strong> On a paid plan, you can connect Talk to Me Data to an AI assistant or app you choose, such as Claude, ChatGPT or another social media tool: either by signing in from that app and approving it on our &ldquo;Allow&rdquo; page, or with an access key you create on the AI tools (MCP) page. Depending on what you allow, the tool can read your Social Media Manager data (your accounts, posts and their results, follower history, audience insights including YouTube Analytics figures if you connected a channel, hooks, competitors, content plan, brand guide, comments and tracked links) and, when you ask it to, create, edit, delete, schedule and publish posts from your content plan to the accounts you connected for posting. Photos and videos you upload through the tool are stored the same way as uploads in the app. We send your data only to that tool, and only when it asks using your sign-in or key. You choose the tool and it is not one of our service providers, so its own terms and privacy policy cover what it does with the data, including how long it keeps your conversations. You can disconnect a signed-in app or delete a key on the AI tools (MCP) page at any time, and the tool loses access straight away.
         </p>
         <p className={p}>
           We also send data to <strong>Meta (Instagram, Facebook, Threads)</strong>, <strong>TikTok</strong>, <strong>LinkedIn</strong> and <strong>Pinterest</strong> when you tell us to publish a post or send a reply to a comment. Those platforms handle it under their own privacy policies as independent controllers.
