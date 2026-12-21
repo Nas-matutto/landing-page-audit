@@ -52,6 +52,10 @@ const FAQS = [
     answer: `It schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}, on autopilot if you like. LinkedIn posts go out when you press Post now, and Pinterest is coming soon. It analyses Instagram, TikTok, YouTube and Facebook Pages to learn what works for you.`,
   },
   {
+    question: "How many social accounts can I connect?",
+    answer: `${STARTER.name} and ${SOLO.name} connect up to ${SOLO.socialAccounts} social accounts, ${GROW.name} up to ${GROW.socialAccounts} and ${SCALE.name} up to ${SCALE.socialAccounts}. You pay for the work your agent does, in actions, not per account, so connecting another account costs nothing. On a paid plan each account gets a weekly analysis, about ${ACCOUNT_UPKEEP} actions a month.`,
+  },
+  {
     question: "When does autopilot start?",
     answer: `On ${SOLO.name}. Switch it on and your agent builds a new post every 7, 4, 3 or 2 days and posts it on schedule. Most people review every post at first, then turn on autopilot once they trust it. On Starter your agent builds posts when you ask, and schedules or posts them when you say.`,
   },

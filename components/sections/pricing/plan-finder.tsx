@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils"
 // that covers it (lib/pricing.ts → recommend). Starts at zero, so it opens on
 // the free plan rather than upselling.
 
+/** The accounts slider runs to the most any plan connects (Scale). */
+const MAX_ACCOUNTS = Math.max(...PLANS.map((p) => p.socialAccounts))
 const FACES = Object.fromEntries(PREBUILT_AGENTS.map((a) => [a.id, a.face])) as Record<CostKey, string | undefined>
 const SCALE = PLANS[PLANS.length - 1]
 const SOCIAL_WORK = FINDER_WORK.find((w) => w.key === "social_manager")!
@@ -65,12 +67,11 @@ export function PlanFinder() {
                   onChange={(autopilot) => setInput((prev) => ({ ...prev, autopilot }))}
                 />
                 <Range
-                  label="Social accounts on autopilot"
-                  hint={`Each gets a weekly analysis, about ${ACCOUNT_UPKEEP} actions a month`}
+                  label="Social accounts"
+                  hint={`On autopilot each gets a weekly analysis, about ${ACCOUNT_UPKEEP} actions a month`}
                   value={input.accounts}
                   min={1}
-                  max={10}
-                  disabled={!input.autopilot}
+                  max={MAX_ACCOUNTS}
                   display={(v) => `${v} ${v === 1 ? "account" : "accounts"}`}
                   onChange={(accounts) => setInput((prev) => ({ ...prev, accounts }))}
                 />

@@ -11,8 +11,9 @@
  * Social first (Nas, 2026-12-16): pricing is sold around the social media
  * agent. Starter has the social agent only. The other pre-built agents are
  * add-ons on the paid plans, at no extra cost, using the same actions. The
- * paid plans have no social limits of their own: they differ only in actions
- * and custom agents: Scale only, one per account. Don't write "from $0" or
+ * paid plans differ in actions, connected social accounts (Nas, 2026-12-21:
+ * 5, 10 and 50, and 5 on Starter; app-TTDM SOCIAL_PLAN_LIMITS.accounts) and
+ * custom agents: Scale only, one per account. Don't write "from $0" or
  * "no card required": the free plan may change.
  *
  * Resets (app-TTDM lib/billing-period.ts): a paid plan's actions reset each
@@ -30,6 +31,8 @@ export interface Plan {
   actions: number
   /** Custom agents at once. Pre-built agents never count. */
   customAgents: number
+  /** Social accounts connected at once (app-TTDM SOCIAL_PLAN_LIMITS.accounts). */
+  socialAccounts: number
   /** PLAN_RAILS.background + sendEmail: agents work on their own, post and send. */
   autopilot: boolean
   /** The add-on agents (SEO & GEO, Website, SDR, Social Listening). Paid plans only. */
@@ -47,6 +50,7 @@ export const PLANS: Plan[] = [
     price: 0,
     actions: 50,
     customAgents: 0,
+    socialAccounts: 5,
     autopilot: false,
     addOns: false,
     role: "Try your social media agent",
@@ -58,6 +62,7 @@ export const PLANS: Plan[] = [
     price: 29,
     actions: 450,
     customAgents: 0,
+    socialAccounts: 5,
     autopilot: true,
     addOns: true,
     role: "Your social media on autopilot",
@@ -69,6 +74,7 @@ export const PLANS: Plan[] = [
     price: 49,
     actions: 900,
     customAgents: 0,
+    socialAccounts: 10,
     autopilot: true,
     addOns: true,
     role: "Twice the posts, every month",
@@ -81,6 +87,7 @@ export const PLANS: Plan[] = [
     price: 99,
     actions: 1800,
     customAgents: 1,
+    socialAccounts: 50,
     autopilot: true,
     addOns: true,
     role: "Post every day, all month",
@@ -103,17 +110,22 @@ export function customAgentsLabel(n: number): string {
  */
 export const AUTO_POST_PLATFORMS = ["Instagram", "TikTok", "Facebook", "X", "Threads"]
 
+/** "Connect up to 10 social accounts" */
+export function accountsLabel(n: number): string {
+  return `Connect up to ${n} social ${n === 1 ? "account" : "accounts"}`
+}
+
 /** A plan card's social bullets: what's included, then (Starter only) what isn't. */
 export function planPoints(plan: Plan): { points: string[]; missing: string[] } {
   if (!plan.autopilot) {
     return {
       // Starter keeps scheduling and posting; only autopilot is paid (Nas, 2026-12-16).
-      points: ["Account analysis when you ask", "Competitor research in your niche", "Posts built and designed when you ask", "Schedules and posts them when you say"],
+      points: [accountsLabel(plan.socialAccounts), "Account analysis when you ask", "Competitor research in your niche", "Posts built and designed when you ask", "Schedules and posts them when you say"],
       missing: ["No autopilot posting", "No Claude or ChatGPT connection (MCP)", "No add-on agents", "No custom agents"],
     }
   }
   const social = [
-    "Autopilot: a new post every 7, 4, 3 or 2 days",
+    accountsLabel(plan.socialAccounts),
     `Schedules and posts to ${listOf(AUTO_POST_PLATFORMS)}`,
     "Weekly analysis, refreshed for you",
     "Competitor tracking in your niche",
@@ -261,7 +273,7 @@ export const FINDER_WORK: FinderWork[] = [
 
 export interface FinderInput {
   work: Record<CostKey, number>
-  /** Social accounts on autopilot: each gets a weekly analysis (ACCOUNT_UPKEEP). */
+  /** Social accounts connected; on autopilot each gets a weekly analysis (ACCOUNT_UPKEEP). */
   accounts: number
   customAgents: number
   autopilot: boolean
@@ -303,6 +315,7 @@ export function recommend(input: FinderInput): Recommendation {
     (p) =>
       used <= p.actions &&
       input.customAgents <= p.customAgents &&
+      input.accounts <= p.socialAccounts &&
       (!input.autopilot || p.autopilot) &&
       (!addOns || p.addOns),
   )
