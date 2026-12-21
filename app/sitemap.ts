@@ -204,6 +204,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${baseUrl}/documentation`,
+      lastModified: new Date('2026-12-21'),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/documentation/claude`,
+      lastModified: new Date('2026-12-21'),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/redeem`,
       lastModified: new Date('2026-11-10'),
       changeFrequency: 'monthly',

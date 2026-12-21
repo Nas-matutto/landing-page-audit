@@ -99,6 +99,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/documentation" className="text-white/60 transition-colors hover:text-white">
+                  Documentation
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy-policy" className="text-white/60 transition-colors hover:text-white">
                   Privacy Policy
                 </Link>
