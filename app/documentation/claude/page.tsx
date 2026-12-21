@@ -225,7 +225,7 @@ export default function ClaudeDocsPage() {
             <Reveal className="rounded-3xl border border-hairline bg-white p-7">
               <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink">ChatGPT, Claude Code and other tools</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-quiet">
-                Other AI apps connect with an access key. Create one for each tool on the{" "}
+                For ChatGPT, follow the <Link href="/documentation/chatgpt" className="text-ink underline underline-offset-4">ChatGPT guide</Link>. Other AI apps connect with an access key. Create one for each tool on the{" "}
                 <a href={AI_TOOLS_URL} className="text-ink underline underline-offset-4">AI tools (MCP)</a> page in Talk to me Data, which shows the exact settings for each.
               </p>
             </Reveal>

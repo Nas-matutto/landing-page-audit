@@ -8,7 +8,7 @@ import { Reveal } from "@/components/sections/social-agent/parts"
 
 const PAGE_URL = "https://talktomedata.com/documentation"
 const TITLE = "Documentation | Talk to me Data"
-const DESCRIPTION = "Guides for setting up and using Talk to me Data, including connecting Claude to your Social Media Manager."
+const DESCRIPTION = "Guides for setting up and using Talk to me Data, including connecting Claude and ChatGPT to your Social Media Manager."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -23,6 +23,12 @@ const GUIDES = [
     tag: "Claude connector",
     title: "Connect Claude to Talk to me Data",
     body: "Add the connector, sign in and allow it. Then ask Claude about your posts and results, or have it make and schedule posts for you.",
+  },
+  {
+    href: "/documentation/chatgpt",
+    tag: "ChatGPT app",
+    title: "Connect ChatGPT to Talk to me Data",
+    body: "Add Talk to me Data in ChatGPT, sign in and allow it. Then ask ChatGPT about your posts and results, or have it make and schedule posts for you.",
   },
 ]
 
